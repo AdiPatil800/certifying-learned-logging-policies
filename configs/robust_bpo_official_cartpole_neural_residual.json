@@ -1,0 +1,23 @@
+{
+  "actor_seed": 0,
+  "checkpoint_steps": 8192,
+  "state_time_limit": 50,
+  "replicates": 5,
+  "training_states": 20000,
+  "audit_sizes": [10000, 30000, 100000],
+  "evaluation_states": 20000,
+  "deployment_states": 30000,
+  "bootstrap_cap": 20.0,
+  "residual_bound": 3.0,
+  "delta": 0.05,
+  "ratio_cap": 2.0,
+  "candidate_interpolations": [0.0, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0],
+  "hidden_widths": [64, 64],
+  "learning_rate": 0.001,
+  "batch_size": 512,
+  "baseline_steps": 1500,
+  "moment_steps": 2000,
+  "estimand": "variance of the residual-clipped one-step FQE target under a frozen two-hidden-layer neural baseline",
+  "function_approximator": "two-hidden-layer tanh MLP baseline and action-conditional residual-moment network",
+  "seed": 20260714
+}

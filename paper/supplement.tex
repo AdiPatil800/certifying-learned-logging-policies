@@ -1,0 +1,846 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cM}{\mathcal M}
+\title{Technical Supplement: Certifying Learned Logging Policies:\\
+Finite-Sample Quadratic-Risk Guarantees for Bootstrapped RL Targets}
+\author{Aditya Satish Patil\\
+Department of Mechanical Engineering, University of Minnesota -- Twin Cities\\
+\texttt{patil255@umn.edu}}
+\date{AAAI-27 Main Technical Track}
+
+\begin{document}
+\maketitle
+
+This supplement gives full assumptions, proofs, algorithms, deterministic
+bounds, experiment protocols, and complete selection outcomes. The scope is
+quadratic risk of a declared IS estimator. ``No harm'' never refers to environmental reward, cost,
+constraint satisfaction, or policy return.
+
+\section{Setup and support}
+Let $\pi$ be a target policy, $\eta$ a known audit logger, and
+$\cM=\{\mu_0=\pi,\ldots,\mu_{M-1}\}$ a predeclared family. Candidate policies,
+the target, bootstrap functions, interpolation grid, tie rule, deterministic
+bounds, and confidence level are frozen before observing the audit sample. For
+every trajectory prefix with positive target probability, every candidate and
+the audit logger have positive probability. Audit units are independent
+episodes or blocks drawn from independent episodes.
+
+For a candidate $\mu$, let $Z_\mu$ be an integrable IS estimator satisfying
+$\E_\mu Z_\mu=v$, where $v$ is common to all candidates. Define
+\[
+D_\mu(\tau)=\frac{P_\mu(\tau)}{P_\eta(\tau)}Z_\mu(\tau)^2-
+\frac{P_\pi(\tau)}{P_\eta(\tau)}Z_\pi(\tau)^2.
+\]
+
+\begin{proposition}[Paired second-moment identity]
+$\E_\eta D_\mu=\Var_\mu(Z_\mu)-\Var_\pi(Z_\pi)$.
+\end{proposition}
+\begin{proof}
+Support permits change of measure:
+\[
+\E_\eta\frac{P_\mu}{P_\eta}Z_\mu^2=\E_\mu Z_\mu^2,
+\qquad
+\E_\eta\frac{P_\pi}{P_\eta}Z_\pi^2=\E_\pi Z_\pi^2.
+\]
+Subtracting and using the common mean cancels $v^2$.
+\end{proof}
+
+\begin{proposition}[Common-mean quadratic risk]
+For every fixed scalar reference $\theta$,
+\[
+\E_\mu[(Z_\mu-\theta)^2]-\E_\pi[(Z_\pi-\theta)^2]
+=\E_\eta D_\mu.
+\]
+More generally, if $Z_\mu\in\mathbb R^d$ has a common mean vector and
+$W\succeq0$ is fixed before audit, replacing each square in $D_\mu$ by
+$Z^\top WZ$ gives expectation
+\[
+\operatorname{tr}\{W(\operatorname{Cov}_\mu Z_\mu-
+\operatorname{Cov}_\pi Z_\pi)\},
+\]
+which equals the difference in weighted quadratic risk relative to every fixed
+reference vector.
+\end{proposition}
+\begin{proof}
+Expand both quadratic losses. The linear and constant terms cancel because the
+two estimators have the same mean. For vectors, use
+$\E[Z^\top WZ]=\operatorname{tr}(W\operatorname{Cov}Z)+
+(\E Z)^\top W(\E Z)$.
+\end{proof}
+
+Thus the certificate applies unchanged to equal-sample MSE relative to the
+true policy value even when both estimators share bootstrap bias. It does not
+certify that this common bias is small. The vector implementation audits, for
+example, the trace of a policy-gradient covariance matrix.
+
+\section{Simultaneous inference and selection}
+Assume deterministic bounds $a_m\le D_{\mu_m}\le b_m$. For $n\ge2$ audit
+samples, let $\bar D_m$ and $s_m^2$ be the empirical mean and unbiased sample
+variance. Put $x=\log(2M/\delta)$ and
+\[
+r_m=\sqrt{\frac{2s_m^2x}{n}}+
+\frac{7(b_m-a_m)x}{3(n-1)}.
+\]
+Use the one-sided upper endpoint $U_m=\min(b_m,\bar D_m+r_m)$. For the exact
+target candidate, set $U_0=0$. Let $\widehat m$ minimize $U_m$, breaking ties
+toward the target.
+
+\begin{theorem}[Family-wise no-harm control]
+With probability at least $1-\delta$, every true quadratic-risk difference is
+at most its simultaneous upper endpoint $U_m$. On that event, deploying
+$\mu_{\widehat m}$ if $U_{\widehat m}<0$ and $\pi$ otherwise has quadratic
+risk at most the on-policy estimator. A negative upper endpoint certifies
+strict reduction.
+\end{theorem}
+\begin{proof}
+The one-sided empirical-Bernstein inequality and a union bound give valid
+upper bounds for all $M$ variables. Intersection with deterministic upper
+ranges preserves validity. On the joint event, $U_m<0$ implies the true
+difference is negative. If no such selected endpoint exists, the deployed
+candidate is $\pi$, whose difference is exactly zero.
+\end{proof}
+
+The selection result does not hold if the proposal or interpolation grid is
+adapted to the audit observations without additional uniform inference.
+
+\subsection{Time-uniform alpha-spending audit}
+Let $D_{m,t}$ be the $t$th paired sample for candidate $m$. At every
+$t\ge2$, assign failure probability
+\[
+\alpha_{m,t}=\frac{6\delta}{M\pi^2t^2}
+\]
+and form the same one-sided empirical-Bernstein upper endpoint with
+$x_{m,t}=\log(2/\alpha_{m,t})$. Since
+$\sum_{m=1}^M\sum_{t=1}^\infty\alpha_{m,t}=\delta$, a countable union bound
+gives simultaneous upper-bound validity for every candidate at every time. Therefore the
+first time that the minimum upper endpoint becomes negative is a valid stopping
+time and Theorem 1's fallback rule remains valid. This construction is
+implemented by \texttt{anytime\_empirical\_bernstein\_audit}. Its conservative
+$1/t^2$ spending is a validity baseline; betting-style bounded-mean confidence
+sequences are tighter in practice (Waudby-Smith--Ramdas, cited in the main
+paper). We therefore also implement a one-sided predictable betting e-process.
+For a paired variable normalized to $X_t\in[0,1]$, testing
+$H_0:\E X_t\ge m_0$ uses predictable $\lambda_t\le0$ satisfying
+$1+\lambda_t(X_t-m_0)\ge0$. Under the composite null,
+\[
+K_t=\prod_{i=1}^t\{1+\lambda_i(X_i-m_0)\}
+\]
+is a nonnegative supermartingale. Ville's inequality and threshold $M/\delta$
+give family-wise validity for all times and candidates. This is the boundary
+inversion of a one-sided betting confidence sequence and is implemented in the
+released audit code. The DOpt comparison below reports both
+methods rather than inferring efficiency from validity alone.
+
+\subsection{Budget-aware deployment certificate}
+Suppose the $A$ audit samples were collected on-policy and can be retained by
+the fallback, while a certified logger would generate $N$ fresh samples after
+discarding the audit. The operational comparison is
+\[
+\frac{\Var_\mu Z_\mu}{N}<\frac{\Var_\pi Z_\pi}{A+N}.
+\]
+Equivalently, $(A+N)\Var_\mu-N\Var_\pi<0$. For common mean $v$, this is
+\[
+(A+N)\E_\mu Z_\mu^2-N\E_\pi Z_\pi^2-Av^2<0.
+\]
+For candidate $m$, define on audit row $i$
+\[
+C_{m,i}=\frac{P_{\mu_m}(\tau_i)}{P_\pi(\tau_i)}Z_{\mu_m}(\tau_i)^2,
+\quad F_i=Z_\pi(\tau_i)^2,
+\quad T_{m,i}^{A,N}=(A+N)C_{m,i}-NF_i.
+\]
+Then $\E T_m^{A,N}=(A+N)\E_{\mu_m}Z_{\mu_m}^2-
+N\E_\pi Z_\pi^2$. If $C_{m,i}\in[c_m^-,c_m^+]$ and
+$F_i\in[f^-,f^+]$, the deterministic range of $T_{m,i}^{A,N}$ is
+\[
+t_m^-=(A+N)c_m^- -Nf^+,
+\qquad t_m^+=(A+N)c_m^+ -Nf^-.
+\]
+Let $\bar T_m,s_{T,m}^2$ denote its sample mean and variance. Allocate
+$\delta/2$ to the $M$ transformed candidates and set
+$x_T=\log(4M/\delta)$. Their simultaneous upper endpoints are
+\[
+U_m^T=\min\!\left\{t_m^+,\bar T_m+
+\sqrt{\frac{2s_{T,m}^2x_T}{A}}+
+\frac{7(t_m^+-t_m^-)x_T}{3(A-1)}\right\}.
+\]
+Use the remaining $\delta/2$ to form an empirical-Bernstein interval
+$I_v=[L_v,U_v]$ for $v$ from bounded common-mean samples, with
+$x_v=\log(8/\delta)$, which allocates $\delta/4$ to each tail. Define the exact lower endpoint
+\[
+q(I_v)=\min_{z\in I_v}z^2=
+\begin{cases}
+0,&L_v\le0\le U_v,\\
+\min\{L_v^2,U_v^2\},&\text{otherwise},
+\end{cases}
+\qquad B_m=U_m^T-Aq(I_v).
+\]
+
+\begin{proposition}[Budget-aware no-harm deployment]\label{prop:budget}
+For any finite family frozen before the audit, with probability at least
+$1-\delta$, simultaneously for every $m$,
+\[
+(A+N)\Var_{\mu_m}(Z_{\mu_m})-N\Var_\pi(Z_\pi)\le B_m.
+\]
+Therefore, selecting the smallest $B_m$ only when it is negative certifies
+\[
+\frac{\Var_{\mu_m}(Z_{\mu_m})}{N}
+<\frac{\Var_\pi(Z_\pi)}{A+N};
+\]
+otherwise retaining the $A$ audits and deploying $\pi$ is the exact fallback.
+The guarantee covers the data-dependent minimizer.
+\end{proposition}
+\begin{proof}
+Empirical Bernstein and a union bound give $\E T_m^{A,N}\le U_m^T$ for all
+$m$ with failure probability at most $\delta/2$. The common-mean interval
+covers $v$ with failure probability at most $\delta/2$, and on that event
+$v^2\ge q(I_v)$. Subtracting $Av^2$ and intersecting the two events yields the
+simultaneous bound. A negative endpoint is algebraically equivalent to the
+displayed batch-variance comparison; preselection coverage handles the
+minimizer.
+\end{proof}
+This is implemented by \texttt{budget\_aware\_variance\_audit}; unlike a
+descriptive break-even calculation, it never uses post-selection truth. The
+same construction extends to vector trace risk by replacing $Z^2$ with
+$\lVert Z\rVert_2^2$ and lower-bounding the squared norm of the common mean.
+
+\section{Exact finite-horizon PDIS recursion}
+For finite horizon $H$, state $s$, and behavior $\mu$, define
+\[
+Z_t^\mu=\rho_t\left(R_t+\gamma Z_{t+1}^\mu\right),
+\qquad \rho_t=\frac{\pi_t(A_t\mid S_t)}{\mu_t(A_t\mid S_t)},
+\quad Z_H=0.
+\]
+Let $V_t(s)=\E_\mu[Z_t^\mu\mid S_t=s]$ and
+$M_t^\mu(s)=\E_\mu[(Z_t^\mu)^2\mid S_t=s]$. The first moment is independent of
+$\mu$ and obeys the target Bellman recursion. Define
+\begin{align*}
+g_t^\mu(s,a)=\E[&R_t^2+2\gamma R_tV_{t+1}(S_{t+1})\\
+&+\gamma^2M_{t+1}^\mu(S_{t+1})\mid s,a].
+\end{align*}
+Then
+\[
+M_t^\mu(s)=\sum_a\frac{\pi_t(a\mid s)^2}{\mu_t(a\mid s)}
+g_t^\mu(s,a).
+\]
+
+\begin{theorem}[Backward local composition]
+Suppose later-stage behaviors $\mu_{t+1:H-1}$ are fixed. If for every state
+$s$ the selected $\mu_t(\cdot\mid s)$ has local second moment no larger than
+$\pi_t(\cdot\mid s)$ for the continuation-specific $g_t^\mu$, then replacing
+$\pi_t$ by $\mu_t$ cannot increase $M_t$ at any state. Applying this argument
+backward from $H-1$ to zero gives a full-horizon behavior with
+$M_0^\mu(s)\le M_0^\pi(s)$ for all start states.
+\end{theorem}
+\begin{proof}
+With later policies fixed, $g_t^\mu$ is fixed. The displayed recursion reduces
+the comparison to the local inverse-probability objective. The asserted local
+inequality therefore gives $M_t^\mu\le M_t^\pi$. Backward induction fixes each
+continuation before the preceding comparison.
+\end{proof}
+
+\paragraph{Pilot transport.}
+With a known pilot logger $\eta$, split episodes into disjoint folds by stage.
+After later behavior policies are frozen, a sample for $g_t^\mu(s,a)$ is
+\[
+X=\left(\prod_{j=t+1}^{H-1}
+\frac{\mu_j(A_j\mid S_j)}{\eta_j(A_j\mid S_j)}\right)
+\left(R_t+\gamma Z_{t+1}^\mu\right)^2.
+\]
+Conditional change of measure gives $\E[X\mid S_t=s,A_t=a]=g_t^\mu(s,a)$.
+Hoeffding or empirical-Bernstein intervals, unioned over stage, state, and
+action, give simultaneous boxes. Empty cells remain vacuous. Disjoint
+stage-folds ensure that the continuation used at stage $t$ is independent of
+its moment interval.
+
+\section{Rare-event lower bound}
+Fix $H\ge2$, $N=2^H$, and $q=1/N$.  The target is uniform over the leaves of a
+binary action tree.  Before the audit logger is chosen, fix a known proposal:
+on a declared half of the leaves it has mass $q(1+\epsilon)$ and on the other
+half $q(1-\epsilon)$, where $\epsilon=q$.  The proposal is normalized and
+covers the target.  An auditor may now choose any iid logger $\eta$ as a
+function of both $\pi$ and $\mu$.  Among the $N/2$ overweighted leaves, some
+leaf $x^\star$ has $\eta(x^\star)\le2q$.
+
+World $W_0$ gives every leaf return one.  World $W_1$ changes only the return
+of $x^\star$ to two.  In $W_0$ the proposal-minus-target second-moment gap is
+\[
+\Delta_0=\frac{\epsilon^2}{1-\epsilon^2}>0.
+\]
+Changing the overweighted leaf's squared return from one to four subtracts
+$3q\epsilon/(1+\epsilon)$, so
+\[
+\Delta_1=\frac{\epsilon^2}{1-\epsilon^2}
+-\frac{3q\epsilon}{1+\epsilon}<0
+\]
+when $\epsilon=q$ and $H\ge2$.  Thus the same target and proposal are worse in
+$W_0$ and better in $W_1$; only the environment differs.
+
+\begin{theorem}[Candidate-aware verification requires rare observations]
+For the fixed target and proposal above, let an iid audit logger be selected
+after observing both policies. If a test has false-certification probability
+at most $\alpha$ in $W_0$ and power at least $1-\beta$ in $W_1$, then for some
+pair $(W_0,W_1)$
+\[
+n\ge\frac{\log(1/(\alpha+\beta))}{-\log(1-2q)}
+=\Omega\!\left(2^H\log\frac1{\alpha+\beta}\right).
+\]
+Moreover, even an auditor that adaptively selects path distributions across
+episodes requires $n\ge(1-\alpha-\beta)2^{H-1}$ in the minimax sense.
+\end{theorem}
+\begin{proof}
+For fixed iid $\eta$, choose the least-audited overweighted leaf as
+$x^\star$. The two data laws are identical unless that leaf is observed, an
+event absent with probability at least $(1-2q)^n$. On the no-hit event any
+randomized test has the same output law in both worlds, so the sum of its two
+errors is at least $(1-2q)^n$; rearrangement gives the first claim.
+
+For adaptive auditing, draw $x^\star$ uniformly from the $N/2$ overweighted
+leaves before the interaction. Until the special leaf is hit, observations
+are identical in both worlds. In $n$ episodes an arbitrary adaptive auditor
+can inspect at most $n$ leaves, so averaging over $x^\star$ bounds its hit
+probability by $2n/N$. Hence its two errors sum to at least $1-2n/N$ for some
+fixed $x^\star$. Requiring that sum to be at most $\alpha+\beta$ yields the
+second bound. This is Yao's minimax argument and permits randomized auditors.
+\end{proof}
+
+The quantifier order matches deployment: the candidate is known before audit
+design. The adversary chooses only the indistinguishable environment pair.
+
+\section{Bootstrapped block targets}
+Let $v$ be any finite, measurable bootstrap function fixed independently of
+audit. For block length $K$ define
+\begin{align*}
+Y_\mu={}&\sum_{t=0}^{K-1}\gamma^t
+\left(\prod_{j=0}^{t}\frac{\pi_j(A_j\mid S_j)}
+{\mu_j(A_j\mid S_j)}\right)R_t\\
+&+\gamma^K\left(\prod_{j=0}^{K-1}\frac{\pi_j(A_j\mid S_j)}
+{\mu_j(A_j\mid S_j)}\right)v(S_K).
+\end{align*}
+
+\begin{proposition}[Arbitrary-bootstrap invariance]
+For every covering logger,
+\[
+\E_\mu Y_\mu=\E_\pi\left[\sum_{t=0}^{K-1}\gamma^tR_t+\gamma^Kv(S_K)\right].
+\]
+\end{proposition}
+\begin{proof}
+For reward $R_t$, the cumulative ratio through $t$ is the Radon--Nikodym
+derivative changing the state-action prefix law from $\mu$ to $\pi$. For the
+bootstrap, the ratio through $K-1$ changes the entire block law. Apply change
+of measure term by term and use linearity. No assumption that $v=V^\pi$ is
+needed.
+\end{proof}
+
+With $|R_t|\le R$, $|v|\le V$, and
+$C_t=\sup_{s,a}\pi_t(a\mid s)/\mu_t(a\mid s)$,
+\[
+|Y_\mu|\le \sum_{t=0}^{K-1}\gamma^tR\prod_{j=0}^{t}C_j
++\gamma^KV\prod_{j=0}^{K-1}C_j.
+\]
+For audit logger $\eta$, multiply this squared bound by a deterministic bound
+on $P_\mu/P_\eta$ for the positive term. The negative term is bounded with
+$P_\pi/P_\eta$ and the analogous target return bound. The implementation uses
+exactly these ranges.
+
+\section{Contextual one-step audit}
+When $K=1$ and audit actions are drawn under $\pi$, write
+$Y=R+\gamma v(S')$. For candidate $\mu$,
+\[
+D_\mu=\left(\frac{\pi(A\mid S)}{\mu(A\mid S)}-1\right)Y^2.
+\]
+Suppose a proposal $\nu$ and target $\pi$ are neural categorical policies.
+Clip $\nu_a/\pi_a$ to $[1/c,c]$ and normalize the resulting probabilities.
+Because the normalizer lies in $[1/c,c]$, the normalized proposal-to-target
+ratio lies in $[1/c^2,c^2]$. Interpolation
+$\mu_\lambda=(1-\lambda)\pi+\lambda\nu_{\rm band}$ gives global bounds
+\[
+\ell_\lambda=1-\lambda+\lambda/c^2,\qquad
+u_\lambda=1-\lambda+\lambda c^2.
+\]
+If $|Y|\le B$, then
+\[
+\min(0,u_\lambda^{-1}-1)B^2\le D_{\mu_\lambda}\le
+\max(0,\ell_\lambda^{-1}-1)B^2.
+\]
+These bounds are distribution-free and remain valid on unseen states.
+
+\subsection{Frozen-baseline residual audit}
+Let $S$ have a fixed contextual law, draw $A\sim\mu(\cdot\mid S)$, and let
+$Y$ be a one-step target. For any baseline $b(S)$ frozen independently of
+audit, define
+\[
+Z_\mu=b(S)+\frac{\pi(A\mid S)}{\mu(A\mid S)}(Y-b(S)).
+\]
+Changing measure in the residual gives
+$\E_\mu Z_\mu=\E_\pi Y$. Conditional on $S=s$, expansion yields
+\begin{align*}
+\E_\mu[Z_\mu^2\mid s]
+={}&b(s)^2+2b(s)\sum_a\pi_a\E[Y-b(s)\mid s,a]\\
+&+\sum_a\frac{\pi_a^2}{\mu_a}
+\E[(Y-b(s))^2\mid s,a].
+\end{align*}
+The first two terms equal their on-policy counterparts. Therefore
+\[
+\Var_\mu(Z_\mu)-\Var_\pi(Y)
+=\E_\pi\left[\left(\frac{\pi(A\mid S)}{\mu(A\mid S)}-1\right)
+(Y-b(S))^2\right].
+\]
+No accuracy assumption on $b$ is used. If $|Y-b(S)|\le B_b$, replace $B$ by
+$B_b$ in the contextual bounds above. The implementation exposes this as a
+separate residual-audit routine and tests the identity against exact finite
+context/action sums.
+
+\subsection{Baseline-corrected PDIS and DOpt}
+For an action-dependent baseline $b_t(s,a)$, put
+$\bar b_t(s)=\sum_a\pi_t(a\mid s)b_t(s,a)$ and use
+\[
+Z_t^\mu=\rho_t\{R_t+\gamma Z_{t+1}^\mu-b_t(S_t,A_t)\}
+ +\bar b_t(S_t),\qquad Z_H=0.
+\]
+Changing action measure at each recursion proves
+$\E_\mu[Z_t^\mu\mid S_t=s]=V_t^\pi(s)$ for every frozen, possibly inaccurate
+baseline. Consequently Proposition 1 audits a learned logger and baseline
+together against raw on-policy Monte Carlo; both estimators have mean
+$J(\pi)$.
+
+Our controlled implementation specializes the DOpt recursion. In a fitted
+tabular model, $b_t=\widehat Q_t^\pi$, $u_{H-1}=0$, and
+\[
+u_t(s,a)=\gamma^2\left\{
+\Var_{\widehat P}[\widehat V_{t+1}(S')\mid s,a]
++\E_{\widehat P}\sum_{a'}
+\frac{\pi_{t+1}(a'\mid S')^2}{\mu_{t+1}(a'\mid S')}
+u_{t+1}(S',a')\right\}.
+\]
+The learned proposal is proportional to $\pi_t\sqrt{u_t}$, followed by a
+predeclared 2\% target mixture to retain support. These equations construct a
+candidate; they do not imply that its variance is lower under the true model.
+The audit family contains raw on-policy fallback plus four baseline-corrected
+interpolations. For the two-stage controlled system, exact deterministic
+ranges are obtained by enumerating the declared transition support and reward
+labels. Transition probabilities are not used to set ranges or select a
+candidate.
+
+\subsection{Normalized Gaussian density-ratio band}
+The paired identity does not require discrete actions. For target
+$\pi=\mathcal N(m_0,\sigma^2)$ and learned raw proposal
+$q=\mathcal N(m_1,\sigma^2)$, put $x=(a-m_0)/\sigma$ and
+$d=(m_1-m_0)/\sigma$. Then $q(a)/\pi(a)=\exp(dx-d^2/2)$, which is unbounded
+when $d\ne0$. For cap $c\ge1$, define
+$h(x)=\operatorname{clip}(q/\pi,1/c,c)$ and $Z=\E_\pi h(X)$. The valid banded
+proposal is $\nu(a)=\pi(a)h(x)/Z$; clipping weights without $Z$ would not define
+a probability density. If $x_-<x_+$ solve $dx-d^2/2=\pm\log c$, then for
+$d>0$,
+\[
+Z=c^{-1}\Phi(x_-)+\Phi(x_+-d)-\Phi(x_--d)+c\{1-\Phi(x_+)\},
+\]
+with the two tail coefficients exchanged for $d<0$. Consequently
+$\nu/\pi\in[1/(cZ),c/Z]$ globally. Each interpolation
+$\mu_\lambda=(1-\lambda)\pi+\lambda\nu$ is normalized and satisfies
+\[
+1-\lambda+\frac{\lambda}{cZ}\le\frac{\mu_\lambda}{\pi}
+\le1-\lambda+\frac{\lambda c}{Z}.
+\]
+These exact bounds feed the one-step audit without discretizing action.
+
+\section{Algorithms}
+\paragraph{Direct finite-family block audit.}
+\begin{enumerate}
+\item Fit a bootstrap and arbitrary proposal using training data only.
+\item Freeze a finite candidate family including the exact target.
+\item Collect independent audit blocks under known $\eta$.
+\item For every candidate and block, compute the paired difference $D_\mu$.
+\item Form simultaneous empirical-Bernstein upper bounds using deterministic
+ranges. Set the target upper endpoint to zero.
+\item Select the smallest upper endpoint. Deploy it only if negative;
+otherwise deploy the target.
+\end{enumerate}
+
+\paragraph{Training-only one-step proposal.}
+For tabular public experiments, estimate the fixed bootstrap by Monte Carlo
+future returns on the training split. Estimate
+$g(s,a)=\E[(R+\gamma v(S'))^2\mid s,a]$ on the same training split and set the
+proposal proportional to $\pi\sqrt{\widehat g}$, with declared support floor.
+No confidence claim is made for this plug-in proposal; the independent direct
+audit validates or rejects it as a whole.
+
+\section{Experiment details}
+\subsection{Controlled local gate}
+The JSON configuration declares three two-action moment regimes, seven sample
+sizes, 500 replicates per cell, $\delta=0.05$, and a 501-point interpolation
+grid. This gives 10,500 trials. The rare-large-moment regime is designed so a
+rare action carries the dominant true second moment. At five samples per
+action, the plug-in mean ratio is 11.671 and its worse-than-on-policy rate is
+0.914. The certified method falls back with ratio 1.0. At 100 samples, the
+certified ratio is 0.772 and every replicate is strict. No harmful certified
+selection is observed in any regime.
+
+\subsection{Sequential controlled gate}
+The three-stage MDP has three stages, one environment state per stage, two actions, bounded rewards, and a
+known pilot logger. Stage folds are disjoint. Across 30 replicates at sample
+sizes 1,000, 3,000, 10,000, and 30,000, all true differences fall below their
+simultaneous upper endpoints and harmful certified selections are zero. Certified full-trajectory second-moment ratios
+are 0.856, 0.675, 0.498, and 0.458; the plug-in limit is approximately 0.435.
+
+\subsection{Learned DOpt gate}
+The two-stage stochastic fork has two states and actions. At stage zero,
+actions reach the high-value state with probabilities 0.02 and 0.40; the
+target chooses them with probabilities 0.9 and 0.1. Stage-one reward is the
+state label. Independent offline transitions fit the model and DOpt nuisance
+functions; independent on-policy trajectories audit the frozen family.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Train/cell & Plug-in ratio & Worse & Strict at 10k & Selected ratio\\
+\midrule
+2   & .892 & 19/100 & 46/100  & .825\\
+5   & .707 & 4/100  & 86/100  & .695\\
+20  & .669 & 0/100  & 100/100 & .635\\
+100 & .648 & 17/100 & 100/100 & .610\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact-model DOpt ratio is 0.560. The nonmonotonic last row is not a
+transcription error: the 0.02 transition is absent in 17/100 offline fits, and
+every one of those zero-count fits produces a harmful unverified proposal.
+Across audit sizes 500, 3,000, and 10,000 and all four training sizes, every
+true difference falls below its simultaneous upper endpoint and harmful
+selection is zero. At 500
+audits every run abstains. The current provenance-logged run, including the
+time-uniform and budget diagnostics, takes 190 seconds on the
+declared Apple M4 CPU environment.
+
+On the same paired observations, separate empirical-Bernstein intervals for
+candidate and fallback second moments certify 0/100 at every training size,
+whereas the paired fixed-sample audit certifies 46/100, 86/100, 100/100, and
+100/100 at 10,000. Paired Hoeffding also certifies 0/100, isolating the roles
+of covariance and variance adaptation. The $1/t^2$ alpha-spending audit
+certifies 0--14/100 with median stopping times 9,185--9,556. Predictable
+betting certifies 46--100/100, with median stopping times 827--991 and zero
+observed harmful selection. For 20 training transitions per cell, the
+budget-aware certificate at audit size 10,000 certifies 0/100, 2/100, 31/100,
+and 69/100 for declared deployment budgets 10,000, 50,000, 100,000, and one
+million. These decisions use only audit-time confidence bounds.
+
+\subsection{Unified safety and selection accounting}
+Table~\ref{tab:safety} separates exact model evaluation from held-out Monte
+Carlo diagnostics. ``Harm'' means an observed post-selection ratio greater than one; it
+is not a replacement for the simultaneous confidence guarantee. The naive
+empirical-minimum comparator is reported where the stored audit contains both
+its selected index and candidate-level truth. In the hard DOpt cell, it trades
+away fallback for 3/100 harmful choices at 500 audits.
+
+\begin{table}[h]
+\centering\small
+\caption{Unified accounting at the stated audit size. Ratios are for the
+certified selector including exact fallback. Eval. is exact (E), held-out
+Monte Carlo (H), or post-selection numerical quadrature (Q).}
+\begin{tabular}{lrrrrrl}
+\toprule
+Setting & $A$ & Plug harm & Cert harm & Abstain & Ratio & Eval.\\
+\midrule
+Controlled rare, $n_a=5$ & 5 & 91.4\% & 0\% & 100\% & 1.000 & E\\
+DOpt train/cell 2 & 500 & 19\% & 0\% & 100\% & 1.000 & E\\
+DOpt train/cell 2 & 10k & 19\% & 0\% & 54\% & .825 & E\\
+DOpt train/cell 20 & 10k & 0\% & 0\% & 0\% & .635 & E\\
+CliffWalking & 10k & 0\% & 0\% & 0\% & .081 & E\\
+Blackjack & 30k & 0/10 & 0/10 & 0/10 & .987 & H\\
+Taxi & 100k & 0/10 & 0/10 & 0/10 & .961 & E\\
+FrozenLake & 30k & 5/5 & 0/5 & 5/5 & 1.000 & E\\
+CartPole polynomial & 100k & 0/5 & 0/5 & 0/5 & .974 & H\\
+CartPole MLP & 100k & 0/5 & 0/5 & 0/5 & .984 & H\\
+Official BPO checkpoint & 10k & 4/5 & 0/5 & 5/5 & 1.000 & H\\
+Gaussian continuous action & 500 & 0/100 & 0/100 & 1/100 & .841 & Q\\
+Stochastic CartPole $K=5$ & 50k & 0/20 & 0/20 & 0/20 & .987 & H\\
+Official actors, clipped & 30k & -- & 0/10 & 3/10 & .991 & H\\
+\bottomrule
+\end{tabular}
+\label{tab:safety}
+\end{table}
+
+For nonparametric paired diagnostics, an exact one-sided sign test across the
+20 independent CliffWalking replicates gives $p=2^{-20}=9.54\times10^{-7}$
+for a certified ratio below one. In the DOpt train/cell-2, 10k cell, all 46
+non-fallback runs improve and 54 are exact ties, giving the conservative
+tie-discarding sign-test value $p=2^{-46}=1.42\times10^{-14}$. These tests
+measure repeatability across experimental designs; they are not used by the
+selection rule.
+
+\subsection{CliffWalking}
+We use Gymnasium \texttt{CliffWalking-v1}, horizon 10, $\gamma=0.95$, and an
+$\epsilon$-greedy target with $\epsilon=0.2$. Each of 20 replicates uses 10,000
+training trajectories. Audit sizes are 1,000, 3,000, and 10,000. The candidate
+interpolations are $0,.05,.1,.2,.4,.6,.8,1$. The transition table is excluded
+from design and selection and used afterward for exact moments and coverage.
+
+After selection at $n=10{,}000$, each replicate deploys on 100,000 new blocks.
+The target estimand is evaluated in 100 disjoint batches of 1,000. Mean
+empirical variance ratio is 0.0807, empirical MSE ratio is 0.0843, ESS fraction
+is 0.9006, and absolute observed bias is 0.0205 versus 0.0596 on-policy.
+
+\subsection{Stochastic Blackjack}
+Blackjack-v1 uses the standard infinite-deck dynamics with natural payouts and
+Sutton--Barto rules both disabled. The target hits below 19 with probability 0.9
+and otherwise takes the nongreedy action with probability 0.1. Each of 10
+replicates uses 100,000 target-policy training episodes to fit a Monte Carlo
+bootstrap and first-decision proposal. Audit units are iid initial states and
+their first transitions, so candidate deployment cannot change the audited
+state law. The ratio cap is two and the interpolation grid is
+$0,.05,.1,.2,.4,.6,.8,1$.
+
+At audit sizes 10,000, 30,000, and 100,000, strict-decision counts are 2/10,
+10/10, and 10/10; independent evaluation variance ratios are 0.9987, 0.9865,
+and 0.9850. At the final selection, direct candidate deployment on 100,000
+fresh first-decision blocks per replicate gives mean variance ratio 0.9818 and
+1,000-block MSE ratio 0.9280, with sample standard deviations 0.0043 and
+0.0896. Mean absolute empirical bias is 0.00210 versus 0.00248 on-policy.
+Unlike CliffWalking, both the initial state and transition outcome are
+stochastic. Evaluation ratios are Monte Carlo diagnostics on a split not used
+for selection; they are not substituted for exact model truth.
+
+\subsection{Taxi and FrozenLake}
+Taxi-v4 uses horizon 50, $\gamma=0.95$, $\epsilon=0.2$, 100,000 training
+episodes, and 10 replicates. An explicit absorbing state handles termination.
+The proposal changes only initial states with at least five training samples
+for every action. It abstains at 3,000, 10,000, and 30,000 audit blocks. At
+100,000 it certifies in all runs with mean second-moment ratio 0.9609 and no
+harmful certified selection.
+
+FrozenLake-v1 uses the slippery $4\times4$ map, horizon 8, $\gamma=0.95$, five
+replicates, and 60,000 trajectories split equally between design and audit. The
+cellwise and direct methods both fall back. The plug-in second-moment ratio is
+$3.288\times10^{28}$. Even an oracle proposal, whose true full-return ratio is
+0.811, cannot be certified on 30,000 audit trajectories.
+
+\subsection{Continuous Gaussian action}
+The target policy is $\mathcal N(0,1)$. Given action $a$, the bounded outcome
+is Bernoulli with mean
+\[
+p(a)=0.05+0.90\{1+\exp[-3(a-0.5)]\}^{-1}.
+\]
+Each of 100 replicates draws 100 target-policy training samples. The raw
+equal-variance Gaussian mean is the success-weighted action average, clipped to
+$[-1.5,1.5]$ before audit. We then apply the analytically normalized ratio band
+above with $c=3$ and freeze interpolations
+$0,.05,.1,.2,.4,.6,.8,1$. Independent target-policy action/outcome pairs form
+the audit. Adaptive quadrature, split at both clipping thresholds with declared
+absolute tolerance $10^{-11}$, evaluates variance only after selection.
+
+At 100, 300, 500, and 1,000 audits, strict rates are 0.00, 0.20, 0.99, and
+1.00; mean selected variance ratios are 1.000, 0.981, 0.841, and 0.769. The
+fully banded learned proposal has mean ratio 0.767. In all four cells every
+true difference is below its simultaneous upper endpoint and harmful
+selection is zero. This
+experiment isolates continuous-density validity and power; it is not a claim
+about high-dimensional continuous control.
+
+\subsection{Stochastic sequential CartPole blocks}
+The flagship benchmark uses the public CartPole equations with declared
+Gaussian force and state noise. At every stage the intended discrete action
+changes the next continuous-state law; rewards are conditionally Bernoulli and
+bounded in total by 0.6. For each of 20 independent proposal seeds, 8,000
+target-policy blocks train a degree-two ridge bootstrap and separate
+action-conditional moment models. The frozen surrogate is the discounted
+$K$-step reward plus the learned terminal bootstrap, bounded by 0.4; no target
+or residual is clipped. Candidate ratios are banded with $c=1.1$ and the grid
+is $0,.05,.1,.2,.4,.6,.8,1$. Fresh independent blocks form audits of size
+5,000, 20,000, and 50,000. Another 50,000 target blocks evaluate every
+candidate after selection, and 20,000 direct candidate blocks check deployment.
+
+\begin{table}[h]
+\centering\small
+\caption{Complete declaration for the primary stochastic CartPole benchmark.
+Here $s=(x,\dot x,\theta,\dot\theta)$ and
+$\sigma(u)=(1+e^{-u})^{-1}$.}
+\begin{tabular}{p{0.22\linewidth}p{0.70\linewidth}}
+\toprule
+Item & Frozen specification\\
+\midrule
+Discount and blocks & $\gamma=0.95$; $K\in\{3,5,10\}$; initial coordinates iid
+$\operatorname{Unif}[-0.05,0.05]$.\\
+Target policy & $\pi(1\mid s)=0.1+0.8\sigma(2.2\tanh(\theta/0.16)
++0.7\tanh(\dot\theta/1.5))$.\\
+Dynamics noise & CartPole force $10(2a-1)$ multiplied by
+$1+\mathcal N(0,0.15^2)$; additive next-state Gaussian SDs
+$(0.002,0.01,0.001,0.01)$.\\
+State and termination & Fixed-length blocks with no early termination;
+next-state coordinates clipped to
+$[-3,3]\times[-4,4]\times[-0.35,0.35]\times[-5,5]$.\\
+Reward & At each stage, reward is $(0.6/K)B$ with
+$B\sim\operatorname{Bernoulli}(p)$ and
+$p=0.05+0.90\sigma((2a-1)(2.5\theta+0.6\dot\theta)
++1.2-3|\theta'|)$.\\
+Bootstrap & Terminal label $0.4B_v$, where
+$B_v\sim\operatorname{Bernoulli}(0.1+0.8\sigma(1-4|\theta|-0.4|\dot\theta|))$;
+fitted predictions clipped to $[0,0.4]$.\\
+Features and ridge & Degree-two features of
+$\tanh(s/(2.4,2.5,0.2095,3.0))$, including intercept, squares, and pairwise
+interactions; ridge penalty $0.01$; no additional feature normalization.\\
+Proposal ratios & Raw action law $\pi(a\mid s)\sqrt{\widehat g(s,a)}$;
+raw-to-target ratios clipped to $[1/1.1,1.1]$, renormalized, then interpolated
+with $\pi$ on $\{0,.05,.1,.2,.4,.6,.8,1\}$.\\
+Sample splits & 8,000 training blocks; audits 5,000/20,000/50,000; 50,000
+held-out target blocks; 20,000 direct-deployment blocks.\\
+Seeds & Proposal indices $r=0,\ldots,19$ use RNG seed
+$20260727+100000r+1000K$; training, audit, held-out, and deployment draws are
+successive disjoint draws from that cell's generator.\\
+\bottomrule
+\end{tabular}
+\label{tab:flagship-specification}
+\end{table}
+
+The scalar estimator is ordinary block IS. The vector estimator is the
+three-dimensional REINFORCE score, averaged over the block and multiplied by
+the same surrogate; a separate learned proposal targets its squared Euclidean
+norm. Table~\ref{tab:sequential} reports unconditional risk including exact
+fallback. Every 20/20 rate has 95\% Clopper--Pearson interval $[.832,1]$.
+
+\begin{table}[h]
+\centering\small
+\caption{Stochastic sequential function approximation at 50,000 audits.
+Cells show strict seeds and held-out/direct risk ratios.}
+\begin{tabular}{rrrrr}
+\toprule
+$K$ & Value strict & Value ratio & Grad. strict & Grad. ratio\\
+\midrule
+3  & 18/20 & .995/.995 & 20/20 & .889/.891\\
+5  & 20/20 & .987/.988 & 20/20 & .856/.857\\
+10 & 20/20 & .956/.957 & 0/20  & 1.000/1.004\\
+\bottomrule
+\end{tabular}
+\label{tab:sequential}
+\end{table}
+
+With audit cost $A=50{,}000$, the rounded $K=5$ held-out ratios imply
+descriptive break-even deployment sizes $Ar/(1-r)$ of approximately 3.8 million
+scalar blocks and 0.30 million gradient blocks. These use held-out ratios and
+are not certificates. Applying Proposition~\ref{prop:budget} to the scalar
+audit gives 0/20 economic certifications at declared deployment budgets
+0.3, 1, 4, and 10 million. Thus the scalar variance improvement is repeatable
+but does not recover audit opportunity cost under the current finite-sample
+bounds, even at the largest declared budget. The gradient number is more
+operationally favorable descriptively; a vector budget certificate follows by
+the trace-risk extension stated after Proposition~\ref{prop:budget}.
+
+At $K=5$, cap values 1.05, 1.10, and 1.25 certify 100\%, 100\%, and 10\%;
+candidate family sizes 2, 4, and 8 certify 0\%, 100\%, and 100\%. Training
+sizes 2,000/4,000/8,000 certify 85/95/85\% in the independently refit
+sensitivity, while target/uniform audit loggers certify 100/0\% on ten seeds;
+the latter uses valid but wider candidate-aware ranges. Across all cells we
+also report medians, IQRs, conditional ratios among strict runs, exact sign
+tests, raw proposal, fixed defensive interpolation, naive selection, paired
+Hoeffding, separate second-moment bounds, and betting inference. The declared
+primary outcome is scalar strict rate at $K=5$, 50,000 audits.
+
+\begingroup
+\small
+\subsection{Official BPO checkpoint}
+\looseness=-1
+The official repository is pinned to commit
+\texttt{e20ea9bf31aea0b67230fcbee387f1b9d8fa2034} and remains unmodified. We
+train its discrete CartPole BPO preset for 8,192 steps at seeds 0--4. Each audit
+target is the corresponding frozen clipped one-step FQE target. Independent
+states are generated by actor rollouts at a uniform random time in
+$\{0,\ldots,49\}$, conditioned on survival. The ratio cap is three. Across
+20,000 evaluation states per seed, mean total variation between actor and
+proposal is 0.002781. Raw proposal variance ratios are 1.0188, 1.0060, 1.0574,
+0.9726, and 1.0033 (mean 1.0116, across-seed $t=0.85$, two-sided $p=0.445$).
+Thus the proposal shows no reliable benefit. All three audit sizes fall back in all five
+seeds, giving mean selected ratio 1.0000. This tests proposal benefit at the frozen
+estimator level and makes no return-performance comparison.
+
+\paragraph{Independent-actor residual audit and clipping cost.}
+\looseness=-1
+We then repeat proposal learning around ten independently trained official
+actors (seeds 0--9), rather than repeating audit splits around one actor.
+Each actor supplies 20,000 independent training states, fresh audits of 10,000
+and 30,000 states, and 20,000 held-out all-action states. The candidate and
+fallback both use the same baseline plus residual clipped to $[-3,3]$. At
+30,000 audits, 7/10 actors certify; the 95\% Clopper--Pearson interval is
+$[.348,.933]$, and the unconditional variance ratio is 0.9907. The mean clip
+rate is 0.0003375, mean absolute common bias relative to the original
+unclipped target is $3.10\times10^{-5}$, and the equal-sample MSE ratio relative
+to that original target is also 0.9907. Re-auditing the unmodified target with
+its valid residual bound 20.8 certifies 0/10 at both sizes. Thus clipping is
+applied symmetrically and its bias and power consequences are separately
+reported.
+
+\paragraph{Residualized function approximation.}
+\looseness=-1
+For the earlier matched-ablation test, we freeze the seed-0 actor and FQE bootstrap. Each
+of five replicates uses 20,000 independent training states and sampled target
+actions. A degree-two polynomial ridge model fits a state baseline and two
+action-conditional residual second moments. The bootstrap is capped at 20 and
+the declared target clips $Y-b(S)$ to $[-3,3]$; the proposal-to-target ratio
+cap is two. Audit sizes are 10,000, 30,000, and 100,000, with independent
+20,000-state all-action evaluation and 30,000-state direct deployment.
+
+All runs abstain at 10,000 and certify at 30,000 and 100,000. Mean evaluation
+variance ratios are $0.97794\pm0.00011$ and $0.97363\pm0.00012$ (sample SD).
+Direct selected-candidate deployment has ratio $0.9784\pm0.0166$, mean absolute
+bias 0.00386, and ESS fraction 0.9458. Only 0.011\% of evaluation action
+targets hit the residual clip. Proposal learning sees sampled actions only;
+all-action targets are accessed solely on the post-selection evaluation split.
+
+\emph{Residualization ablation.} On the same candidates and observations,
+magnitude bounds 23.6 versus 3 imply a $3{,}830\times$ Hoeffding scale at fixed
+gap/band. Residual auditing certifies 5/5 at 30,000 and 100,000; uncentered
+auditing remains 0/5 at 100,000. The logged rerun takes 327 seconds.
+
+\looseness=-1
+A second fixed design replaces both ridge models by 64--64 tanh MLPs: one
+state baseline and one two-output action-conditional residual-moment network.
+Adam uses learning rate $10^{-3}$, batch size 512, and respectively 1,500 and
+2,000 updates. No observed audit is used to change this configuration. At
+30,000 audits 4/5 runs certify, with mean evaluation ratio
+$0.99281\pm0.00530$; at 100,000 all 5/5 certify, with ratio
+$0.98404\pm0.00442$. Direct deployment gives $0.9881\pm0.0168$, mean absolute
+bias 0.00355, and ESS fraction 0.9602. The unconstrained neural proposal's
+evaluation ratio is 0.9880 and 0.017\% of evaluation targets clip. This is a
+neural estimator-level proposal, not end-to-end policy learning.
+
+\paragraph{Downstream fixed-design value regression.}
+Five fresh designs select only after 30,000 audits. With training features $X$,
+$A=X^\top X+\lambda I$, $Q=\Psi^\top\Psi/N$, and label variances $v$, exact
+prediction variance is
+$\operatorname{tr}[QA^{-1}X^\top\operatorname{diag}(v)XA^{-1}]$.
+At 3,000/12,000 regression states, certified/on-policy ratios are 0.715/0.719
+(95\% $t$ intervals $[0.705,0.725]$/$[0.715,0.724]$); 200 action-resampling
+fits give 0.728/0.740. This conditions on state designs, excludes approximation
+error, and does not measure policy return.
+
+\paragraph{Dynamics-shift re-audit.}
+Five nominal polynomial designs are frozen. Fresh rollouts, transitions,
+audits, and evaluations use nominal dynamics, $+20\%$ gravity, $+30\%$ pole
+length, or $-20\%$ force. At 30,000, nominal/high-gravity certify 5/5 with
+ratios 0.978 and 0.980, while long-pole/weak-force abstain 5/5. At 100,000 all
+certify (respective ratios 0.974, 0.976, 0.991, and 0.991). The latter plug-in
+ratios are 0.992 and 0.990. The logged M4 CPU run takes 1,172 seconds.
+
+\subsection{Compute and software environment}
+All reported runs are CPU-only on an Apple M4 (16GB unified memory, macOS
+26.5.1 build 25F80); no GPU is used. Ledgered NumPy experiments use Python
+3.11.15 or 3.13.11; the latest DOpt rerun uses NumPy 2.4.2. The isolated
+official-BPO runtime uses Python 3.10.20 with NumPy 1.26.4, JAX/JAXlib 0.4.30,
+Gymnasium 1.3.0, Flax 0.10.4, and Optax 0.2.5 from the pinned upstream
+requirements. The principal reproducibility file additionally pins
+SciPy 1.17.1, Matplotlib 3.10.9, pandas 2.3, scikit-learn 1.9.0, and CVXPY
+1.9.1. Configurations contain every seed and final hyperparameter; the ledger
+records commands, commits, hashes, host Python, and wall time. The latest
+stochastic sequential and ten-actor official-code runs take about 53 and 333 seconds.
+
+\textbf{Reproducibility.} All current tests pass; records and the upstream
+commit are retained. High-dimensional continuous control, end-to-end learning,
+and unknown-propensity extensions remain open.
+\endgroup
+
+\end{document}

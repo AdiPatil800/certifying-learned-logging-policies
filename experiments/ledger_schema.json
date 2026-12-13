@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Append-only experiment ledger record",
+  "type": "object",
+  "required": [
+    "run_id",
+    "command",
+    "config_path",
+    "config_sha256",
+    "seed",
+    "start_utc",
+    "end_utc",
+    "runtime_seconds",
+    "host",
+    "git_sha",
+    "git_dirty",
+    "exit_code",
+    "output_path",
+    "status"
+  ],
+  "properties": {
+    "run_id": {"type": "string"},
+    "command": {"type": "string"},
+    "config_path": {"type": "string"},
+    "config_sha256": {"type": "string"},
+    "seed": {"type": "integer"},
+    "start_utc": {"type": "string"},
+    "end_utc": {"type": "string"},
+    "runtime_seconds": {"type": "number", "minimum": 0},
+    "host": {"type": "object"},
+    "environment": {"type": "object"},
+    "git_sha": {"type": "string"},
+    "git_dirty": {"type": "boolean"},
+    "exit_code": {"type": "integer"},
+    "output_path": {"type": "string"},
+    "artifact_sha256": {"type": "object"},
+    "status": {"enum": ["success", "failed", "interrupted", "invalidated"]},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": true
+}
+

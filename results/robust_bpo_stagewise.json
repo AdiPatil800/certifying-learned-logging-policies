@@ -1,0 +1,90 @@
+{
+  "config": {
+    "delta": 0.05,
+    "gamma": 0.9,
+    "horizon": 3,
+    "interpolation_grid_size": 201,
+    "replicates": 30,
+    "reward_by_action": [
+      0.05,
+      1.0
+    ],
+    "sample_sizes": [
+      1000,
+      3000,
+      10000,
+      30000
+    ],
+    "seed": 20260713,
+    "target_action_probabilities": [
+      0.9,
+      0.1
+    ]
+  },
+  "on_policy_second_moment": 0.3547186750000001,
+  "oracle_second_moment": 0.15440970250000005,
+  "oracle_behavior": [
+    [
+      [
+        0.6824150655299657,
+        0.3175849344700344
+      ]
+    ],
+    [
+      [
+        0.5896551724137931,
+        0.4103448275862069
+      ]
+    ],
+    [
+      [
+        0.3103448275862069,
+        0.689655172413793
+      ]
+    ]
+  ],
+  "summary": [
+    {
+      "sample_size": 1000,
+      "coverage": 1.0,
+      "strict_any_rate": 1.0,
+      "strict_all_rate": 0.0,
+      "mean_certified_ratio": 0.8564378764555326,
+      "mean_plugin_ratio": 0.43535366186044366,
+      "covered_violation_rate": 0.0,
+      "mean_interpolation": 0.3704444444444444
+    },
+    {
+      "sample_size": 3000,
+      "coverage": 1.0,
+      "strict_any_rate": 1.0,
+      "strict_all_rate": 1.0,
+      "mean_certified_ratio": 0.6752449893113216,
+      "mean_plugin_ratio": 0.43531834707616734,
+      "covered_violation_rate": 0.0,
+      "mean_interpolation": 0.6698333333333334
+    },
+    {
+      "sample_size": 10000,
+      "coverage": 1.0,
+      "strict_any_rate": 1.0,
+      "strict_all_rate": 1.0,
+      "mean_certified_ratio": 0.49844951966845835,
+      "mean_plugin_ratio": 0.4353084199460512,
+      "covered_violation_rate": 0.0,
+      "mean_interpolation": 0.9103888888888889
+    },
+    {
+      "sample_size": 30000,
+      "coverage": 1.0,
+      "strict_any_rate": 1.0,
+      "strict_all_rate": 1.0,
+      "mean_certified_ratio": 0.4583492940579287,
+      "mean_plugin_ratio": 0.43530533094659823,
+      "covered_violation_rate": 0.0,
+      "mean_interpolation": 0.9566666666666668
+    }
+  ],
+  "records_count": 120,
+  "records_path": "results/robust_bpo_stagewise.records.jsonl"
+}

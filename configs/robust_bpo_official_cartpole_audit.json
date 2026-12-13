@@ -1,0 +1,10 @@
+{
+  "checkpoint_steps": 8192,
+  "seeds": [0, 1, 2, 3, 4],
+  "state_time_limit": 50,
+  "audit_sizes": [1000, 3000, 10000],
+  "evaluation_states": 20000,
+  "delta": 0.05,
+  "ratio_cap": 3.0,
+  "candidate_interpolations": [0.0, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+}

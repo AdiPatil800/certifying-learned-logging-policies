@@ -1,0 +1,14 @@
+{
+  "delta": 0.05,
+  "interpolation_grid_size": 201,
+  "probability_floor": 0.001,
+  "replicates": 500,
+  "sample_sizes": [5, 10, 20, 50, 100, 250, 500],
+  "scenarios": {
+    "rare_large_moment": [0.02, 0.80],
+    "moderate_separation": [0.15, 0.60],
+    "near_equal": [0.40, 0.50]
+  },
+  "seed": 20260712,
+  "target_policy": [0.5, 0.5]
+}

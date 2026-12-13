@@ -1,0 +1,4286 @@
+{
+  "config": {
+    "environment": "CliffWalking-v1",
+    "horizon": 10,
+    "block_length": 1,
+    "gamma": 0.95,
+    "epsilon": 0.2,
+    "training_episodes": 10000,
+    "deployment_samples": 100000,
+    "mse_batch_size": 1000,
+    "audit_sizes": [
+      1000,
+      3000,
+      10000
+    ],
+    "replicates": 20,
+    "seed": 20260712,
+    "delta": 0.05,
+    "candidate_interpolations": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ]
+  },
+  "environment": "CliffWalking-v1",
+  "start_state": 36,
+  "design_information": "training trajectories only",
+  "selection_information": "independent audit trajectories only",
+  "model_usage": "exact evaluation only; excluded from design and selection",
+  "estimand": "variance of the one-step importance-weighted FQE target with a frozen learned bootstrap",
+  "summary": {
+    "1000": {
+      "coverage": 1.0,
+      "strict_rate": 0.0,
+      "mean_selected_ratio": 1.0,
+      "median_selected_ratio": 1.0,
+      "mean_selected_variance_ratio": 1.0,
+      "mean_plugin_variance_ratio": 5.668774952205595e-17,
+      "mean_oracle_variance_ratio": 1.1820618688427024e-17,
+      "mean_empirical_selected_variance_ratio": 0.0005343081766561967,
+      "mean_selected_interpolation": 0.0,
+      "covered_violation_rate": 0.0
+    },
+    "3000": {
+      "coverage": 1.0,
+      "strict_rate": 0.95,
+      "mean_selected_ratio": 0.6643646137004426,
+      "median_selected_ratio": 0.6482369936683807,
+      "mean_selected_variance_ratio": 0.3801434526602052,
+      "mean_plugin_variance_ratio": 5.668774952205595e-17,
+      "mean_oracle_variance_ratio": 1.1820618688427024e-17,
+      "mean_empirical_selected_variance_ratio": 5.668774952205595e-17,
+      "mean_selected_interpolation": 0.19000000000000003,
+      "covered_violation_rate": 0.0
+    },
+    "10000": {
+      "coverage": 1.0,
+      "strict_rate": 1.0,
+      "mean_selected_ratio": 0.5021602072538698,
+      "median_selected_ratio": 0.49179817761360767,
+      "mean_selected_variance_ratio": 0.08103041131425584,
+      "mean_plugin_variance_ratio": 5.668774952205595e-17,
+      "mean_oracle_variance_ratio": 1.1820618688427024e-17,
+      "mean_empirical_selected_variance_ratio": 5.668774952205595e-17,
+      "mean_selected_interpolation": 0.53,
+      "covered_violation_rate": 0.0
+    }
+  },
+  "records": [
+    {
+      "replicate": 0,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 4.525922526624251e-16,
+      "oracle_variance_ratio": 4.525922526624251e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 4.525922526624251e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 930.3914561321365,
+      "selected_second_moment": 930.3914561321365,
+      "bootstrap_bound": 19.20037352430278,
+      "proposal_at_start": [
+        0.621234768796455,
+        0.28576461927347563,
+        0.04650030596503468,
+        0.0465003059650347
+      ],
+      "estimated_moment_at_start": [
+        228.62735874595353,
+        13980.781514601764,
+        370.19125468033343,
+        370.19125468033354
+      ],
+      "training_action_counts": [
+        8466,
+        511,
+        501,
+        522
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -130.5849741088142,
+        -218.36068237743166,
+        -327.6957700993223,
+        -432.32059113602077,
+        -477.4356601744079,
+        -497.04041338761147,
+        -502.3808386150682
+      ],
+      "audit_lower": [
+        0.0,
+        -636.8728778848154,
+        -831.7599168370866,
+        -1125.3767031081902,
+        -1573.610127630985,
+        -1997.4299978080735,
+        -2472.8292814178394,
+        -3048.453375125092
+      ],
+      "audit_upper": [
+        0.0,
+        349.0167775908041,
+        350.2131632106572,
+        402.0772383431971,
+        617.4959936638202,
+        939.0997868959371,
+        1368.0171492654147,
+        1928.0673285935345
+      ]
+    },
+    {
+      "replicate": 0,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6477872104913417,
+      "selected_variance_ratio": 0.34771443313265454,
+      "plugin_variance_ratio": 4.525922526624251e-16,
+      "oracle_variance_ratio": 4.525922526624251e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 4.525922526624251e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 930.3914561321365,
+      "selected_second_moment": 602.6956860328141,
+      "bootstrap_bound": 19.20037352430278,
+      "proposal_at_start": [
+        0.621234768796455,
+        0.28576461927347563,
+        0.04650030596503468,
+        0.0465003059650347
+      ],
+      "estimated_moment_at_start": [
+        228.62735874595353,
+        13980.781514601764,
+        370.19125468033343,
+        370.19125468033354
+      ],
+      "training_action_counts": [
+        8466,
+        511,
+        501,
+        522
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -130.5849741088142,
+        -218.36068237743166,
+        -327.6957700993223,
+        -432.32059113602077,
+        -477.4356601744079,
+        -497.04041338761147,
+        -502.3808386150682
+      ],
+      "audit_lower": [
+        0.0,
+        -324.10297624136786,
+        -464.4670536819087,
+        -656.7171726265241,
+        -897.8194190031538,
+        -1080.3320065541886,
+        -1258.6400309519377,
+        -1458.6254062850026
+      ],
+      "audit_upper": [
+        0.0,
+        36.238389860128194,
+        -17.09703186596454,
+        -66.61846184380522,
+        -58.373670466499505,
+        21.872059045406104,
+        153.63762151106016,
+        337.97649043259
+      ]
+    },
+    {
+      "replicate": 0,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.48684432017548396,
+      "selected_variance_ratio": 0.049653920936610293,
+      "plugin_variance_ratio": 4.525922526624251e-16,
+      "oracle_variance_ratio": 4.525922526624251e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 4.525922526624251e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 930.3914561321365,
+      "selected_second_moment": 452.9557959577286,
+      "bootstrap_bound": 19.20037352430278,
+      "proposal_at_start": [
+        0.621234768796455,
+        0.28576461927347563,
+        0.04650030596503468,
+        0.0465003059650347
+      ],
+      "estimated_moment_at_start": [
+        228.62735874595353,
+        13980.781514601764,
+        370.19125468033343,
+        370.19125468033354
+      ],
+      "training_action_counts": [
+        8466,
+        511,
+        501,
+        522
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -130.5849741088142,
+        -218.36068237743166,
+        -327.6957700993223,
+        -432.32059113602077,
+        -477.4356601744079,
+        -497.04041338761147,
+        -502.3808386150682
+      ],
+      "audit_lower": [
+        0.0,
+        -193.9293173098623,
+        -301.0855974802068,
+        -439.88896123663153,
+        -590.1700596382243,
+        -678.9300032906492,
+        -747.6462350644895,
+        -812.4201159325222
+      ],
+      "audit_upper": [
+        0.0,
+        -68.85343809483317,
+        -138.34906009921502,
+        -219.6266586033113,
+        -280.067781567508,
+        -282.3267749673654,
+        -253.33942174324324,
+        -199.63952995287116
+      ],
+      "deployment_true_mean": -20.6884174725151,
+      "deployment_selected_bias": -0.016434516059778304,
+      "deployment_on_policy_bias": 0.04598953884909207,
+      "deployment_empirical_variance_ratio": 0.05021047492050622,
+      "deployment_empirical_mse_ratio": 0.04734331250647164,
+      "deployment_ess_fraction": 0.8835143349030786
+    },
+    {
+      "replicate": 1,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 2.246859566493991e-16,
+      "oracle_variance_ratio": 2.246859566493991e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 2.246859566493991e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 918.364843719937,
+      "selected_second_moment": 918.364843719937,
+      "bootstrap_bound": 19.13771445050187,
+      "proposal_at_start": [
+        0.614564741722169,
+        0.2909820800388684,
+        0.04722658911948134,
+        0.04722658911948134
+      ],
+      "estimated_moment_at_start": [
+        215.57530671665796,
+        13966.708278831311,
+        367.9041906919762,
+        367.9041906919763
+      ],
+      "training_action_counts": [
+        8513,
+        496,
+        500,
+        491
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.93171499885102,
+        -221.6873421891146,
+        -331.5956859013237,
+        -436.15525871752254,
+        -481.1085149425044,
+        -500.6482961547204,
+        -505.98105647970436
+      ],
+      "audit_lower": [
+        0.0,
+        -594.669974386173,
+        -760.8698014642698,
+        -1018.5713768871091,
+        -1434.852828835998,
+        -1851.2397641619082,
+        -2334.545829860857,
+        -2933.103363259092
+      ],
+      "audit_upper": [
+        0.0,
+        377.6235735555436,
+        399.25167733750345,
+        478.7607638798164,
+        728.0430875238585,
+        1075.7506523441666,
+        1532.7404487248177,
+        2129.122432177907
+      ]
+    },
+    {
+      "replicate": 1,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6389281578352246,
+      "selected_variance_ratio": 0.3446480225794295,
+      "plugin_variance_ratio": 2.246859566493991e-16,
+      "oracle_variance_ratio": 2.246859566493991e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 2.246859566493991e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 918.364843719937,
+      "selected_second_moment": 586.7691578186133,
+      "bootstrap_bound": 19.13771445050187,
+      "proposal_at_start": [
+        0.614564741722169,
+        0.2909820800388684,
+        0.04722658911948134,
+        0.04722658911948134
+      ],
+      "estimated_moment_at_start": [
+        215.57530671665796,
+        13966.708278831311,
+        367.9041906919762,
+        367.9041906919763
+      ],
+      "training_action_counts": [
+        8513,
+        496,
+        500,
+        491
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.93171499885102,
+        -221.6873421891146,
+        -331.5956859013237,
+        -436.15525871752254,
+        -481.1085149425044,
+        -500.6482961547204,
+        -505.98105647970436
+      ],
+      "audit_lower": [
+        0.0,
+        -295.90891736665776,
+        -416.64912286135404,
+        -583.6110564455344,
+        -799.9353363128997,
+        -972.6261919165227,
+        -1149.0766238389501,
+        -1353.6478574643586
+      ],
+      "audit_upper": [
+        0.0,
+        58.99933622061171,
+        21.774262604337082,
+        -6.358562049131137,
+        25.932468879185535,
+        121.4443153916954,
+        266.55468054830203,
+        465.7017475812708
+      ]
+    },
+    {
+      "replicate": 1,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 4,
+      "selected_interpolation": 0.4,
+      "selected_ratio": 0.5250740904335709,
+      "selected_variance_ratio": 0.13800081419645546,
+      "plugin_variance_ratio": 2.246859566493991e-16,
+      "oracle_variance_ratio": 2.246859566493991e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 2.246859566493991e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 918.364843719937,
+      "selected_second_moment": 482.2095850024144,
+      "bootstrap_bound": 19.13771445050187,
+      "proposal_at_start": [
+        0.614564741722169,
+        0.2909820800388684,
+        0.04722658911948134,
+        0.04722658911948134
+      ],
+      "estimated_moment_at_start": [
+        215.57530671665796,
+        13966.708278831311,
+        367.9041906919762,
+        367.9041906919763
+      ],
+      "training_action_counts": [
+        8513,
+        496,
+        500,
+        491
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.93171499885102,
+        -221.6873421891146,
+        -331.5956859013237,
+        -436.15525871752254,
+        -481.1085149425044,
+        -500.6482961547204,
+        -505.98105647970436
+      ],
+      "audit_lower": [
+        0.0,
+        -190.8777969366206,
+        -295.34550587993533,
+        -430.10488997860364,
+        -576.0379088628893,
+        -663.2859732926718,
+        -732.3084888199776,
+        -799.0368864939887
+      ],
+      "audit_upper": [
+        0.0,
+        -65.75203402187624,
+        -132.56055690232733,
+        -209.72767567244227,
+        -264.89492998582546,
+        -263.4696659367187,
+        -231.02794079334768,
+        -173.2563961654435
+      ],
+      "deployment_true_mean": -20.3072348496843,
+      "deployment_selected_bias": -0.025112333488326755,
+      "deployment_on_policy_bias": 0.02488713399646869,
+      "deployment_empirical_variance_ratio": 0.13971019668819168,
+      "deployment_empirical_mse_ratio": 0.10524998175584395,
+      "deployment_ess_fraction": 0.9294902613040832
+    },
+    {
+      "replicate": 2,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": -2.2521644964245583e-16,
+      "oracle_variance_ratio": -2.2521644964245583e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2521644964245583e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 942.7175372814936,
+      "selected_second_moment": 942.7175372814936,
+      "bootstrap_bound": 19.678114666371087,
+      "proposal_at_start": [
+        0.6222950836113007,
+        0.2835946439442657,
+        0.04705513622221685,
+        0.047055136222216846
+      ],
+      "estimated_moment_at_start": [
+        234.72422237582478,
+        14088.315234243,
+        387.861865498729,
+        387.86186549872883
+      ],
+      "training_action_counts": [
+        8458,
+        523,
+        514,
+        505
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -130.5656008208773,
+        -218.58166641360322,
+        -328.50261777110416,
+        -433.98761551631003,
+        -479.56480339037535,
+        -499.3876244405924,
+        -504.789227883223
+      ],
+      "audit_lower": [
+        0.0,
+        -636.4600066514046,
+        -829.4614813460154,
+        -1121.0116092749813,
+        -1567.0600452639612,
+        -1988.8968762550858,
+        -2461.61132206299,
+        -3033.205662548074
+      ],
+      "audit_upper": [
+        0.0,
+        353.9978382700741,
+        356.4328575617793,
+        409.6144884740744,
+        625.7791312198008,
+        946.8896846516373,
+        1374.2148058818452,
+        1931.213701592516
+      ]
+    },
+    {
+      "replicate": 2,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6515365368948113,
+      "selected_variance_ratio": 0.34922815380066036,
+      "plugin_variance_ratio": -2.2521644964245583e-16,
+      "oracle_variance_ratio": -2.2521644964245583e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2521644964245583e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 942.7175372814936,
+      "selected_second_moment": 614.2149195103894,
+      "bootstrap_bound": 19.678114666371087,
+      "proposal_at_start": [
+        0.6222950836113007,
+        0.2835946439442657,
+        0.04705513622221685,
+        0.047055136222216846
+      ],
+      "estimated_moment_at_start": [
+        234.72422237582478,
+        14088.315234243,
+        387.861865498729,
+        387.86186549872883
+      ],
+      "training_action_counts": [
+        8458,
+        523,
+        514,
+        505
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -130.5656008208773,
+        -218.58166641360322,
+        -328.50261777110416,
+        -433.98761551631003,
+        -479.56480339037535,
+        -499.3876244405924,
+        -504.789227883223
+      ],
+      "audit_lower": [
+        0.0,
+        -323.02135712692734,
+        -462.3268431871636,
+        -653.5693537239196,
+        -893.8129913693739,
+        -1075.5851556685102,
+        -1252.861201373656,
+        -1451.2986821092964
+      ],
+      "audit_upper": [
+        0.0,
+        38.79079314044455,
+        -13.671820745547762,
+        -62.32143330092333,
+        -53.49207339506711,
+        26.809850617107486,
+        158.2813877200789,
+        341.88286154966363
+      ]
+    },
+    {
+      "replicate": 2,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.4912953409424288,
+      "selected_variance_ratio": 0.04997021152496332,
+      "plugin_variance_ratio": -2.2521644964245583e-16,
+      "oracle_variance_ratio": -2.2521644964245583e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2521644964245583e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 942.7175372814936,
+      "selected_second_moment": 463.15273389111826,
+      "bootstrap_bound": 19.678114666371087,
+      "proposal_at_start": [
+        0.6222950836113007,
+        0.2835946439442657,
+        0.04705513622221685,
+        0.047055136222216846
+      ],
+      "estimated_moment_at_start": [
+        234.72422237582478,
+        14088.315234243,
+        387.861865498729,
+        387.86186549872883
+      ],
+      "training_action_counts": [
+        8458,
+        523,
+        514,
+        505
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -130.5656008208773,
+        -218.58166641360322,
+        -328.50261777110416,
+        -433.98761551631003,
+        -479.56480339037535,
+        -499.3876244405924,
+        -504.789227883223
+      ],
+      "audit_lower": [
+        0.0,
+        -194.18212599540152,
+        -301.5994386418047,
+        -441.03898731964733,
+        -592.1961625560771,
+        -681.3046018287364,
+        -749.9857917952468,
+        -814.3888606507116
+      ],
+      "audit_upper": [
+        0.0,
+        -68.53205906494298,
+        -138.21944516094877,
+        -219.9741563352116,
+        -281.1217916739375,
+        -283.7871785648318,
+        -255.06607055095571,
+        -201.61228731960688
+      ],
+      "deployment_true_mean": -20.92673671163927,
+      "deployment_selected_bias": 0.011090813115199438,
+      "deployment_on_policy_bias": 0.042943739540895365,
+      "deployment_empirical_variance_ratio": 0.050131155163121804,
+      "deployment_empirical_mse_ratio": 0.04524245928818527,
+      "deployment_ess_fraction": 0.8857887888507167
+    },
+    {
+      "replicate": 3,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": -4.4533680466242565e-16,
+      "oracle_variance_ratio": -3.340026034968192e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -4.4533680466242565e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 949.7637275505967,
+      "selected_second_moment": 949.7637275505967,
+      "bootstrap_bound": 20.24801251132348,
+      "proposal_at_start": [
+        0.6189663821326491,
+        0.28447609263860985,
+        0.04827876261437057,
+        0.04827876261437055
+      ],
+      "estimated_moment_at_start": [
+        232.89314308580893,
+        14217.13114177088,
+        409.4799883910074,
+        409.4799883910071
+      ],
+      "training_action_counts": [
+        8535,
+        441,
+        520,
+        504
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.2219481778675,
+        -221.26333211346434,
+        -332.37568098064605,
+        -438.9520595417182,
+        -485.02355706907144,
+        -505.088353101527,
+        -510.5656506777742
+      ],
+      "audit_lower": [
+        0.0,
+        -636.6729299709508,
+        -827.6035604483661,
+        -1117.1845724193818,
+        -1564.219938689263,
+        -1991.5085316723994,
+        -2474.2069307502775,
+        -3061.7730216516425
+      ],
+      "audit_upper": [
+        0.0,
+        361.45965265310383,
+        366.98767493418364,
+        425.0463923323125,
+        649.516908068235,
+        979.9843772680606,
+        1419.8271839792264,
+        1994.7227318342398
+      ]
+    },
+    {
+      "replicate": 3,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6500438252808097,
+      "selected_variance_ratio": 0.3490050093667316,
+      "plugin_variance_ratio": -4.4533680466242565e-16,
+      "oracle_variance_ratio": -3.340026034968192e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -4.4533680466242565e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 949.7637275505967,
+      "selected_second_moment": 617.3880465699507,
+      "bootstrap_bound": 20.24801251132348,
+      "proposal_at_start": [
+        0.6189663821326491,
+        0.28447609263860985,
+        0.04827876261437057,
+        0.04827876261437055
+      ],
+      "estimated_moment_at_start": [
+        232.89314308580893,
+        14217.13114177088,
+        409.4799883910074,
+        409.4799883910071
+      ],
+      "training_action_counts": [
+        8535,
+        441,
+        520,
+        504
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.2219481778675,
+        -221.26333211346434,
+        -332.37568098064605,
+        -438.9520595417182,
+        -485.02355706907144,
+        -505.088353101527,
+        -510.5656506777742
+      ],
+      "audit_lower": [
+        0.0,
+        -310.46457824706215,
+        -440.39711360798594,
+        -619.8243347092123,
+        -848.896288067413,
+        -1026.6052238551329,
+        -1203.6250558213349,
+        -1404.9440328785258
+      ],
+      "audit_upper": [
+        0.0,
+        51.44124363793557,
+        6.988052579645256,
+        -31.082412106273466,
+        -10.28312301434562,
+        77.82331765885647,
+        216.3111991595104,
+        407.8089589307185
+      ]
+    },
+    {
+      "replicate": 3,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 4,
+      "selected_interpolation": 0.4,
+      "selected_ratio": 0.5378302552427873,
+      "selected_variance_ratio": 0.1402632375307446,
+      "plugin_variance_ratio": -4.4533680466242565e-16,
+      "oracle_variance_ratio": -3.340026034968192e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -4.4533680466242565e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 949.7637275505967,
+      "selected_second_moment": 510.81166800887854,
+      "bootstrap_bound": 20.24801251132348,
+      "proposal_at_start": [
+        0.6189663821326491,
+        0.28447609263860985,
+        0.04827876261437057,
+        0.04827876261437055
+      ],
+      "estimated_moment_at_start": [
+        232.89314308580893,
+        14217.13114177088,
+        409.4799883910074,
+        409.4799883910071
+      ],
+      "training_action_counts": [
+        8535,
+        441,
+        520,
+        504
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.2219481778675,
+        -221.26333211346434,
+        -332.37568098064605,
+        -438.9520595417182,
+        -485.02355706907144,
+        -505.088353101527,
+        -510.5656506777742
+      ],
+      "audit_lower": [
+        0.0,
+        -188.69903143746876,
+        -292.05918267131096,
+        -426.2798510006675,
+        -572.2756695817486,
+        -659.195440445315,
+        -727.1672101839499,
+        -791.9452397155505
+      ],
+      "audit_upper": [
+        0.0,
+        -62.761544249318405,
+        -128.63819591888523,
+        -205.3541469313181,
+        -260.92514726663575,
+        -260.1973295075478,
+        -228.69106346493436,
+        -172.34735016645647
+      ],
+      "deployment_true_mean": -20.957053153361585,
+      "deployment_selected_bias": 0.04745417665078833,
+      "deployment_on_policy_bias": -0.12292906323280661,
+      "deployment_empirical_variance_ratio": 0.13557240399257264,
+      "deployment_empirical_mse_ratio": 0.14649281764310224,
+      "deployment_ess_fraction": 0.9333460300865691
+    },
+    {
+      "replicate": 4,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 1.1143328481147732e-16,
+      "oracle_variance_ratio": 2.2286656962295465e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1143328481147732e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 929.5462415787508,
+      "selected_second_moment": 929.5462415787508,
+      "bootstrap_bound": 19.703985837530908,
+      "proposal_at_start": [
+        0.6138779958611854,
+        0.2898393456650029,
+        0.048141329236905867,
+        0.048141329236905867
+      ],
+      "estimated_moment_at_start": [
+        218.77138041385385,
+        14094.15027887275,
+        388.8305428330787,
+        388.8305428330787
+      ],
+      "training_action_counts": [
+        8515,
+        462,
+        512,
+        511
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.6297407196928,
+        -222.99204040239908,
+        -333.8145909619368,
+        -439.4304940225287,
+        -484.9113493131222,
+        -504.7043013933802,
+        -510.1116686722071
+      ],
+      "audit_lower": [
+        0.0,
+        -595.8447094924497,
+        -760.8005296761751,
+        -1017.4138768328032,
+        -1433.8273710522008,
+        -1851.8641433593002,
+        -2338.108984709078,
+        -2941.2228718577785
+      ],
+      "audit_upper": [
+        0.0,
+        383.09996564576784,
+        406.16802093980596,
+        487.7414371756161,
+        740.1312357884008,
+        1090.9968460291552,
+        1551.9433999715357,
+        2153.725695526647
+      ]
+    },
+    {
+      "replicate": 4,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 1.1143328481147732e-16,
+      "oracle_variance_ratio": 2.2286656962295465e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1143328481147732e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 929.5462415787508,
+      "selected_second_moment": 929.5462415787508,
+      "bootstrap_bound": 19.703985837530908,
+      "proposal_at_start": [
+        0.6138779958611854,
+        0.2898393456650029,
+        0.048141329236905867,
+        0.048141329236905867
+      ],
+      "estimated_moment_at_start": [
+        218.77138041385385,
+        14094.15027887275,
+        388.8305428330787,
+        388.8305428330787
+      ],
+      "training_action_counts": [
+        8515,
+        462,
+        512,
+        511
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.6297407196928,
+        -222.99204040239908,
+        -333.8145909619368,
+        -439.4304940225287,
+        -484.9113493131222,
+        -504.7043013933802,
+        -510.1116686722071
+      ],
+      "audit_lower": [
+        0.0,
+        -282.37573752794725,
+        -393.38544098375667,
+        -548.2911629473585,
+        -752.865354537296,
+        -920.1056077179194,
+        -1093.8324037672353,
+        -1297.34086802499
+      ],
+      "audit_upper": [
+        0.0,
+        71.50881478116804,
+        41.921507181964245,
+        23.47350940384598,
+        65.8941050071744,
+        167.1012327203976,
+        316.41015557489,
+        519.3803301069676
+      ]
+    },
+    {
+      "replicate": 4,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 4,
+      "selected_interpolation": 0.4,
+      "selected_ratio": 0.5272634384748891,
+      "selected_variance_ratio": 0.13856019963953714,
+      "plugin_variance_ratio": 1.1143328481147732e-16,
+      "oracle_variance_ratio": 2.2286656962295465e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1143328481147732e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 929.5462415787508,
+      "selected_second_moment": 490.1157475562221,
+      "bootstrap_bound": 19.703985837530908,
+      "proposal_at_start": [
+        0.6138779958611854,
+        0.2898393456650029,
+        0.048141329236905867,
+        0.048141329236905867
+      ],
+      "estimated_moment_at_start": [
+        218.77138041385385,
+        14094.15027887275,
+        388.8305428330787,
+        388.8305428330787
+      ],
+      "training_action_counts": [
+        8515,
+        462,
+        512,
+        511
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.6297407196928,
+        -222.99204040239908,
+        -333.8145909619368,
+        -439.4304940225287,
+        -484.9113493131222,
+        -504.7043013933802,
+        -510.1116686722071
+      ],
+      "audit_lower": [
+        0.0,
+        -184.9966965404949,
+        -285.4161134125436,
+        -415.2374500959962,
+        -556.3920734828963,
+        -641.3523436113547,
+        -709.1004128357133,
+        -775.1180755524285
+      ],
+      "audit_upper": [
+        0.0,
+        -59.87374156111669,
+        -123.03644525790548,
+        -195.66895988294786,
+        -246.20508487783923,
+        -242.23627238612676,
+        -207.96300837689938,
+        -148.57306346948604
+      ],
+      "deployment_true_mean": -20.48010187734777,
+      "deployment_selected_bias": 0.018877882031212323,
+      "deployment_on_policy_bias": -0.0021815417094899203,
+      "deployment_empirical_variance_ratio": 0.13783542027541093,
+      "deployment_empirical_mse_ratio": 0.13084583162578065,
+      "deployment_ess_fraction": 0.9307040145853303
+    },
+    {
+      "replicate": 5,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": -2.2123738604482603e-16,
+      "oracle_variance_ratio": 0.0,
+      "empirical_selected_index": 6,
+      "empirical_selected_interpolation": 0.8,
+      "empirical_selected_variance_ratio": 0.01068616353312258,
+      "covered_violation": false,
+      "baseline_second_moment": 944.3932909479782,
+      "selected_second_moment": 944.3932909479782,
+      "bootstrap_bound": 20.332896088139307,
+      "proposal_at_start": [
+        0.614564611238245,
+        0.28752150042959773,
+        0.048956944166078646,
+        0.04895694416607866
+      ],
+      "estimated_moment_at_start": [
+        225.058698006439,
+        14236.367820402664,
+        412.7500662237575,
+        412.7500662237576
+      ],
+      "training_action_counts": [
+        8530,
+        498,
+        470,
+        502
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.89196137789475,
+        -223.70781222702476,
+        -335.4076455771316,
+        -442.1954904907793,
+        -488.29105339053956,
+        -508.3768326541824,
+        -513.8681113262719
+      ],
+      "audit_lower": [
+        0.0,
+        -596.5825581206475,
+        -759.7734980190501,
+        -1014.4906278901469,
+        -1429.1476246843274,
+        -1845.9230192922853,
+        -2330.618660618548,
+        -2931.420975059804
+      ],
+      "audit_upper": [
+        0.0,
+        388.9925938883729,
+        413.3883533154156,
+        496.60332771313915,
+        750.6783033186682,
+        1102.3411440314378,
+        1563.4574410923963,
+        2164.625839468662
+      ]
+    },
+    {
+      "replicate": 5,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6448432567321071,
+      "selected_variance_ratio": 0.3472884614080086,
+      "plugin_variance_ratio": -2.2123738604482603e-16,
+      "oracle_variance_ratio": 0.0,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2123738604482603e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 944.3932909479782,
+      "selected_second_moment": 608.9856453708467,
+      "bootstrap_bound": 20.332896088139307,
+      "proposal_at_start": [
+        0.614564611238245,
+        0.28752150042959773,
+        0.048956944166078646,
+        0.04895694416607866
+      ],
+      "estimated_moment_at_start": [
+        225.058698006439,
+        14236.367820402664,
+        412.7500662237575,
+        412.7500662237576
+      ],
+      "training_action_counts": [
+        8530,
+        498,
+        470,
+        502
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.89196137789475,
+        -223.70781222702476,
+        -335.4076455771316,
+        -442.1954904907793,
+        -488.29105339053956,
+        -508.3768326541824,
+        -513.8681113262719
+      ],
+      "audit_lower": [
+        0.0,
+        -304.71208925094754,
+        -430.29071813300004,
+        -604.0087839890673,
+        -828.0040086209588,
+        -1005.0306529053346,
+        -1184.4172684759205,
+        -1391.2807708638743
+      ],
+      "audit_upper": [
+        0.0,
+        57.00555780012235,
+        16.577813164139826,
+        -15.776986601166584,
+        12.368234506448005,
+        106.30020899091,
+        251.12736892924022,
+        450.8862250387561
+      ]
+    },
+    {
+      "replicate": 5,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.48295793916494795,
+      "selected_variance_ratio": 0.049773584645521056,
+      "plugin_variance_ratio": -2.2123738604482603e-16,
+      "oracle_variance_ratio": 0.0,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2123738604482603e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 944.3932909479782,
+      "selected_second_moment": 456.1022375574387,
+      "bootstrap_bound": 20.332896088139307,
+      "proposal_at_start": [
+        0.614564611238245,
+        0.28752150042959773,
+        0.048956944166078646,
+        0.04895694416607866
+      ],
+      "estimated_moment_at_start": [
+        225.058698006439,
+        14236.367820402664,
+        412.7500662237575,
+        412.7500662237576
+      ],
+      "training_action_counts": [
+        8530,
+        498,
+        470,
+        502
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.89196137789475,
+        -223.70781222702476,
+        -335.4076455771316,
+        -442.1954904907793,
+        -488.29105339053956,
+        -508.3768326541824,
+        -513.8681113262719
+      ],
+      "audit_lower": [
+        0.0,
+        -195.35015658701803,
+        -302.8292578379063,
+        -441.94782626860996,
+        -592.8988451796154,
+        -682.8744199483676,
+        -753.5703010878194,
+        -821.4021141013727
+      ],
+      "audit_upper": [
+        0.0,
+        -68.06173122421545,
+        -137.25029672662288,
+        -217.76941051874343,
+        -276.5673858991021,
+        -276.84506877951117,
+        -245.1504953361588,
+        -187.51846260047222
+      ],
+      "deployment_true_mean": -20.74910069428809,
+      "deployment_selected_bias": 0.025495184028336837,
+      "deployment_on_policy_bias": -0.10969544349021731,
+      "deployment_empirical_variance_ratio": 0.04843340462212372,
+      "deployment_empirical_mse_ratio": 0.058040782420637,
+      "deployment_ess_fraction": 0.8833333956786164
+    },
+    {
+      "replicate": 6,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 3.434474003001165e-16,
+      "oracle_variance_ratio": 2.2896493353341097e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 3.434474003001165e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 936.3410753957847,
+      "selected_second_moment": 936.3410753957847,
+      "bootstrap_bound": 18.940454437293855,
+      "proposal_at_start": [
+        0.6281187820640651,
+        0.2813146433247966,
+        0.045283287305569186,
+        0.045283287305569186
+      ],
+      "estimated_moment_at_start": [
+        240.16886372207483,
+        13922.449927983747,
+        360.7504483286735,
+        360.7504483286736
+      ],
+      "training_action_counts": [
+        8502,
+        502,
+        480,
+        516
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -127.90285535080409,
+        -214.36809551671502,
+        -322.61042156571534,
+        -426.6979480383727,
+        -471.6816112345947,
+        -491.215533901345,
+        -496.525105251659
+      ],
+      "audit_lower": [
+        0.0,
+        -607.4936856732658,
+        -783.6560978737504,
+        -1052.727181865197,
+        -1470.8872575131318,
+        -1870.3084575899816,
+        -2318.348302589031,
+        -2858.0879452395275
+      ],
+      "audit_upper": [
+        0.0,
+        362.18895607591173,
+        372.61435872656205,
+        434.43643321744815,
+        654.0058121596967,
+        968.4774419814644,
+        1380.6253340878445,
+        1912.0194937111592
+      ]
+    },
+    {
+      "replicate": 6,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6554562968100591,
+      "selected_variance_ratio": 0.35026362583981885,
+      "plugin_variance_ratio": 3.434474003001165e-16,
+      "oracle_variance_ratio": 2.2896493353341097e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 3.434474003001165e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 936.3410753957847,
+      "selected_second_moment": 613.7306538300694,
+      "bootstrap_bound": 18.940454437293855,
+      "proposal_at_start": [
+        0.6281187820640651,
+        0.2813146433247966,
+        0.045283287305569186,
+        0.045283287305569186
+      ],
+      "estimated_moment_at_start": [
+        240.16886372207483,
+        13922.449927983747,
+        360.7504483286735,
+        360.7504483286736
+      ],
+      "training_action_counts": [
+        8502,
+        502,
+        480,
+        516
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -127.90285535080409,
+        -214.36809551671502,
+        -322.61042156571534,
+        -426.6979480383727,
+        -471.6816112345947,
+        -491.215533901345,
+        -496.525105251659
+      ],
+      "audit_lower": [
+        0.0,
+        -312.6371119867267,
+        -446.0723037021289,
+        -629.783294449255,
+        -861.0625889675812,
+        -1035.7429651115199,
+        -1205.187842652988,
+        -1393.4577462321397
+      ],
+      "audit_upper": [
+        0.0,
+        42.85257915161023,
+        -6.210462152377374,
+        -51.24786190493188,
+        -40.80680391712849,
+        37.355482725194236,
+        163.6664709456944,
+        338.48989244060203
+      ]
+    },
+    {
+      "replicate": 6,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.4962502194670695,
+      "selected_variance_ratio": 0.05003471879729581,
+      "plugin_variance_ratio": 3.434474003001165e-16,
+      "oracle_variance_ratio": 2.2896493353341097e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 3.434474003001165e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 936.3410753957847,
+      "selected_second_moment": 464.65946416119004,
+      "bootstrap_bound": 18.940454437293855,
+      "proposal_at_start": [
+        0.6281187820640651,
+        0.2813146433247966,
+        0.045283287305569186,
+        0.045283287305569186
+      ],
+      "estimated_moment_at_start": [
+        240.16886372207483,
+        13922.449927983747,
+        360.7504483286735,
+        360.7504483286736
+      ],
+      "training_action_counts": [
+        8502,
+        502,
+        480,
+        516
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -127.90285535080409,
+        -214.36809551671502,
+        -322.61042156571534,
+        -426.6979480383727,
+        -471.6816112345947,
+        -491.215533901345,
+        -496.525105251659
+      ],
+      "audit_lower": [
+        0.0,
+        -192.52009532817314,
+        -299.3730194280339,
+        -438.31666605346436,
+        -588.8526351390046,
+        -676.9937892983837,
+        -744.0961746930319,
+        -806.0536081593749
+      ],
+      "audit_upper": [
+        0.0,
+        -68.5240808008833,
+        -138.1857827382942,
+        -220.31762880274286,
+        -282.68687842442495,
+        -286.9472846213916,
+        -260.4105909987562,
+        -210.09992379906691
+      ],
+      "deployment_true_mean": -20.97178986505743,
+      "deployment_selected_bias": 0.0234698975883596,
+      "deployment_on_policy_bias": -0.054055970220439065,
+      "deployment_empirical_variance_ratio": 0.049216258792509245,
+      "deployment_empirical_mse_ratio": 0.06732265762623629,
+      "deployment_ess_fraction": 0.8882628556252729
+    },
+    {
+      "replicate": 7,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": -1.1243376176194393e-16,
+      "oracle_variance_ratio": -1.1243376176194393e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -1.1243376176194393e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 945.0605820378255,
+      "selected_second_moment": 945.0605820378255,
+      "bootstrap_bound": 19.790765226174326,
+      "proposal_at_start": [
+        0.6222001979166465,
+        0.28334619360550994,
+        0.04722680423892182,
+        0.04722680423892176
+      ],
+      "estimated_moment_at_start": [
+        235.48840786888834,
+        14113.731528357586,
+        392.0885893141192,
+        392.0885893141183
+      ],
+      "training_action_counts": [
+        8506,
+        511,
+        467,
+        516
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -130.68656079195807,
+        -218.81424835816597,
+        -328.90969869025605,
+        -434.60192481931097,
+        -480.28358564359763,
+        -500.1563290055326,
+        -505.5725074925682
+      ],
+      "audit_lower": [
+        0.0,
+        -643.8690548825824,
+        -841.5289105727526,
+        -1139.1447879275395,
+        -1591.6860472071403,
+        -2017.1559626828648,
+        -2492.4390252204184,
+        -3066.2103950956866
+      ],
+      "audit_upper": [
+        0.0,
+        350.4141355179771,
+        349.93177717066544,
+        399.4007085609803,
+        611.8567300305085,
+        931.2504159674858,
+        1357.7701129819443,
+        1914.5525437236806
+      ]
+    },
+    {
+      "replicate": 7,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6519697203103836,
+      "selected_variance_ratio": 0.3494312016262257,
+      "plugin_variance_ratio": -1.1243376176194393e-16,
+      "oracle_variance_ratio": -1.1243376176194393e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -1.1243376176194393e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 945.0605820378255,
+      "selected_second_moment": 616.1508833475694,
+      "bootstrap_bound": 19.790765226174326,
+      "proposal_at_start": [
+        0.6222001979166465,
+        0.28334619360550994,
+        0.04722680423892182,
+        0.04722680423892176
+      ],
+      "estimated_moment_at_start": [
+        235.48840786888834,
+        14113.731528357586,
+        392.0885893141192,
+        392.0885893141183
+      ],
+      "training_action_counts": [
+        8506,
+        511,
+        467,
+        516
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -130.68656079195807,
+        -218.81424835816597,
+        -328.90969869025605,
+        -434.60192481931097,
+        -480.28358564359763,
+        -500.1563290055326,
+        -505.5725074925682
+      ],
+      "audit_lower": [
+        0.0,
+        -329.44869180614353,
+        -473.03872599852065,
+        -669.8367394503103,
+        -915.9496427170855,
+        -1100.8959861417454,
+        -1280.2856748894849,
+        -1480.3605846157734
+      ],
+      "audit_upper": [
+        0.0,
+        34.21004498377707,
+        -21.559530379039927,
+        -74.46467039816673,
+        -70.03845336096037,
+        8.006113073741972,
+        138.1218180109788,
+        320.8543357495372
+      ]
+    },
+    {
+      "replicate": 7,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.4917959813666479,
+      "selected_variance_ratio": 0.05002036596964731,
+      "plugin_variance_ratio": -1.1243376176194393e-16,
+      "oracle_variance_ratio": -1.1243376176194393e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -1.1243376176194393e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 945.0605820378255,
+      "selected_second_moment": 464.77699639422787,
+      "bootstrap_bound": 19.790765226174326,
+      "proposal_at_start": [
+        0.6222001979166465,
+        0.28334619360550994,
+        0.04722680423892182,
+        0.04722680423892176
+      ],
+      "estimated_moment_at_start": [
+        235.48840786888834,
+        14113.731528357586,
+        392.0885893141192,
+        392.0885893141183
+      ],
+      "training_action_counts": [
+        8506,
+        511,
+        467,
+        516
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -130.68656079195807,
+        -218.81424835816597,
+        -328.90969869025605,
+        -434.60192481931097,
+        -480.28358564359763,
+        -500.1563290055326,
+        -505.5725074925682
+      ],
+      "audit_lower": [
+        0.0,
+        -204.4126082512692,
+        -318.8050861365124,
+        -467.21281293123155,
+        -627.6791267055117,
+        -721.6462696925075,
+        -793.3839390273421,
+        -859.9580275917167
+      ],
+      "audit_upper": [
+        0.0,
+        -77.2975359970254,
+        -153.04137018749304,
+        -242.5708786119938,
+        -311.7580576779758,
+        -318.58017190651185,
+        -292.42636280939803,
+        -240.73455067857253
+      ],
+      "deployment_true_mean": -20.963970867783072,
+      "deployment_selected_bias": 0.008871547221794174,
+      "deployment_on_policy_bias": 0.027779804877667402,
+      "deployment_empirical_variance_ratio": 0.05016231441546341,
+      "deployment_empirical_mse_ratio": 0.04863721552661918,
+      "deployment_ess_fraction": 0.8856900929355853
+    },
+    {
+      "replicate": 8,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 2.3028620331086523e-16,
+      "oracle_variance_ratio": 2.3028620331086523e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 2.3028620331086523e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 916.772742190364,
+      "selected_second_moment": 916.772742190364,
+      "bootstrap_bound": 18.24174289242776,
+      "proposal_at_start": [
+        0.6256826848768154,
+        0.28520563849500885,
+        0.04455583831408786,
+        0.04455583831408786
+      ],
+      "estimated_moment_at_start": [
+        229.2502450730999,
+        13766.248117898653,
+        335.97627983309195,
+        335.97627983309195
+      ],
+      "training_action_counts": [
+        8479,
+        463,
+        512,
+        546
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -128.2776780286373,
+        -214.55192278302127,
+        -322.05658210192405,
+        -424.9239958456432,
+        -469.2342617655419,
+        -488.4531962314983,
+        -493.67628666902465
+      ],
+      "audit_lower": [
+        0.0,
+        -613.653919201058,
+        -796.3474852271901,
+        -1073.3650761154713,
+        -1500.3667177820012,
+        -1906.6164945033952,
+        -2362.391703393038,
+        -2912.5353952868963
+      ],
+      "audit_upper": [
+        0.0,
+        351.8987964175983,
+        358.52368510459803,
+        416.091655664431,
+        632.9568251197848,
+        948.517843044132,
+        1364.7820318955842,
+        1903.958239216722
+      ]
+    },
+    {
+      "replicate": 8,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6487061980786397,
+      "selected_variance_ratio": 0.3476361113576429,
+      "plugin_variance_ratio": 2.3028620331086523e-16,
+      "oracle_variance_ratio": 2.3028620331086523e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 2.3028620331086523e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 916.772742190364,
+      "selected_second_moment": 594.71616008844,
+      "bootstrap_bound": 18.24174289242776,
+      "proposal_at_start": [
+        0.6256826848768154,
+        0.28520563849500885,
+        0.04455583831408786,
+        0.04455583831408786
+      ],
+      "estimated_moment_at_start": [
+        229.2502450730999,
+        13766.248117898653,
+        335.97627983309195,
+        335.97627983309195
+      ],
+      "training_action_counts": [
+        8479,
+        463,
+        512,
+        546
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -128.2776780286373,
+        -214.55192278302127,
+        -322.05658210192405,
+        -424.9239958456432,
+        -469.2342617655419,
+        -488.4531962314983,
+        -493.67628666902465
+      ],
+      "audit_lower": [
+        0.0,
+        -300.93411738238393,
+        -426.79363443050397,
+        -600.2811492804055,
+        -820.8682568776885,
+        -990.7350594614329,
+        -1158.435327730001,
+        -1347.2694519990455
+      ],
+      "audit_upper": [
+        0.0,
+        49.639843821176825,
+        6.535517216285882,
+        -30.40701517752143,
+        -10.829995929815539,
+        72.87893811335857,
+        203.69693950864098,
+        383.19835329426235
+      ]
+    },
+    {
+      "replicate": 8,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.48816730671502956,
+      "selected_variance_ratio": 0.0495102267690438,
+      "plugin_variance_ratio": 2.3028620331086523e-16,
+      "oracle_variance_ratio": 2.3028620331086523e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 2.3028620331086523e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 916.772742190364,
+      "selected_second_moment": 447.5384804248222,
+      "bootstrap_bound": 18.24174289242776,
+      "proposal_at_start": [
+        0.6256826848768154,
+        0.28520563849500885,
+        0.04455583831408786,
+        0.04455583831408786
+      ],
+      "estimated_moment_at_start": [
+        229.2502450730999,
+        13766.248117898653,
+        335.97627983309195,
+        335.97627983309195
+      ],
+      "training_action_counts": [
+        8479,
+        463,
+        512,
+        546
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -128.2776780286373,
+        -214.55192278302127,
+        -322.05658210192405,
+        -424.9239958456432,
+        -469.2342617655419,
+        -488.4531962314983,
+        -493.67628666902465
+      ],
+      "audit_lower": [
+        0.0,
+        -192.82999491509491,
+        -299.6661097110163,
+        -438.03585085778866,
+        -587.5577682115314,
+        -675.340116752627,
+        -742.6619914007957,
+        -805.4005769025825
+      ],
+      "audit_upper": [
+        0.0,
+        -69.50151504927523,
+        -139.1453977588833,
+        -220.79715923680126,
+        -282.1491254276026,
+        -285.625239813897,
+        -258.3655551907086,
+        -207.19137798985452
+      ],
+      "deployment_true_mean": -20.569308581508988,
+      "deployment_selected_bias": -0.030488956658885513,
+      "deployment_on_policy_bias": 0.018400037651446155,
+      "deployment_empirical_variance_ratio": 0.05014817522928804,
+      "deployment_empirical_mse_ratio": 0.048961092359147654,
+      "deployment_ess_fraction": 0.8836382182640343
+    },
+    {
+      "replicate": 9,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 4.409220610403685e-16,
+      "oracle_variance_ratio": 0.0,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 4.409220610403685e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 935.0048925846545,
+      "selected_second_moment": 935.0048925846545,
+      "bootstrap_bound": 20.212300957475033,
+      "proposal_at_start": [
+        0.6102912634247625,
+        0.2910555534674982,
+        0.04932659155386959,
+        0.04932659155386962
+      ],
+      "estimated_moment_at_start": [
+        216.16704122482977,
+        14209.041923691306,
+        408.10811359018413,
+        408.1081135901846
+      ],
+      "training_action_counts": [
+        8482,
+        495,
+        495,
+        528
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -135.3387515603049,
+        -225.71353239741882,
+        -337.6625908109236,
+        -444.2649230814613,
+        -490.186860739274,
+        -510.1997309513839,
+        -515.6777025552705
+      ],
+      "audit_lower": [
+        0.0,
+        -635.8918917586168,
+        -825.9385852569966,
+        -1114.988181250722,
+        -1567.5205302717495,
+        -2009.2750504745163,
+        -2517.366691418635,
+        -3145.7713851931535
+      ],
+      "audit_upper": [
+        0.0,
+        365.24818845876,
+        374.5801922707634,
+        439.8048249377208,
+        679.2939775057039,
+        1029.3897478747285,
+        1497.6696156505975,
+        2115.3679888533193
+      ]
+    },
+    {
+      "replicate": 9,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6388654289524459,
+      "selected_variance_ratio": 0.34520614496661767,
+      "plugin_variance_ratio": 4.409220610403685e-16,
+      "oracle_variance_ratio": 0.0,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 4.409220610403685e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 935.0048925846545,
+      "selected_second_moment": 597.3423017737309,
+      "bootstrap_bound": 20.212300957475033,
+      "proposal_at_start": [
+        0.6102912634247625,
+        0.2910555534674982,
+        0.04932659155386959,
+        0.04932659155386962
+      ],
+      "estimated_moment_at_start": [
+        216.16704122482977,
+        14209.041923691306,
+        408.10811359018413,
+        408.1081135901846
+      ],
+      "training_action_counts": [
+        8482,
+        495,
+        495,
+        528
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -135.3387515603049,
+        -225.71353239741882,
+        -337.6625908109236,
+        -444.2649230814613,
+        -490.186860739274,
+        -510.1997309513839,
+        -515.6777025552705
+      ],
+      "audit_lower": [
+        0.0,
+        -317.8666088714522,
+        -452.10028662606663,
+        -636.5215890059455,
+        -872.0330405489769,
+        -1056.7510226056645,
+        -1243.5707607019579,
+        -1459.4154398442613
+      ],
+      "audit_upper": [
+        0.0,
+        47.20600566121914,
+        0.7075577355314522,
+        -38.73267996147837,
+        -16.34515891550717,
+        76.62151056649674,
+        223.52249186655519,
+        428.53603911907385
+      ]
+    },
+    {
+      "replicate": 9,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 4,
+      "selected_interpolation": 0.4,
+      "selected_ratio": 0.5248528359532215,
+      "selected_variance_ratio": 0.13848335718210605,
+      "plugin_variance_ratio": 4.409220610403685e-16,
+      "oracle_variance_ratio": 0.0,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 4.409220610403685e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 935.0048925846545,
+      "selected_second_moment": 490.7399695031932,
+      "bootstrap_bound": 20.212300957475033,
+      "proposal_at_start": [
+        0.6102912634247625,
+        0.2910555534674982,
+        0.04932659155386959,
+        0.04932659155386962
+      ],
+      "estimated_moment_at_start": [
+        216.16704122482977,
+        14209.041923691306,
+        408.10811359018413,
+        408.1081135901846
+      ],
+      "training_action_counts": [
+        8482,
+        495,
+        495,
+        528
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -135.3387515603049,
+        -225.71353239741882,
+        -337.6625908109236,
+        -444.2649230814613,
+        -490.186860739274,
+        -510.1997309513839,
+        -515.6777025552705
+      ],
+      "audit_lower": [
+        0.0,
+        -196.07461193794737,
+        -303.6451530592387,
+        -442.4360975465258,
+        -592.8655773779219,
+        -683.0169115285416,
+        -754.622799462155,
+        -824.235509574072
+      ],
+      "audit_upper": [
+        0.0,
+        -68.50462976309447,
+        -137.55962370707198,
+        -217.43267556290567,
+        -274.8415609814211,
+        -273.7456058366302,
+        -240.40469176346443,
+        -180.48796292268236
+      ],
+      "deployment_true_mean": -20.47748007029634,
+      "deployment_selected_bias": 0.02872869144050938,
+      "deployment_on_policy_bias": 0.09668871065676043,
+      "deployment_empirical_variance_ratio": 0.13988300929013156,
+      "deployment_empirical_mse_ratio": 0.12760474915873146,
+      "deployment_ess_fraction": 0.9302153899984118
+    },
+    {
+      "replicate": 10,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 1.127437773465397e-16,
+      "oracle_variance_ratio": -1.127437773465397e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.127437773465397e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 918.7276613230632,
+      "selected_second_moment": 918.7276613230632,
+      "bootstrap_bound": 19.024928857788932,
+      "proposal_at_start": [
+        0.6163603129892583,
+        0.28995933239971977,
+        0.04684017730551097,
+        0.04684017730551097
+      ],
+      "estimated_moment_at_start": [
+        217.9734132774824,
+        13941.394479014645,
+        363.8053608644425,
+        363.8053608644426
+      ],
+      "training_action_counts": [
+        8487,
+        493,
+        525,
+        495
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.2011174738817,
+        -220.58274320500482,
+        -330.14871987868867,
+        -434.4898038815578,
+        -479.3651267824887,
+        -498.86433596166535,
+        -504.1823167418705
+      ],
+      "audit_lower": [
+        0.0,
+        -609.4723388687235,
+        -786.1317469095104,
+        -1056.8067196154307,
+        -1484.7789339561587,
+        -1904.5043574707906,
+        -2386.2618346207682,
+        -2978.7439617959503
+      ],
+      "audit_upper": [
+        0.0,
+        366.66682344376164,
+        381.16058960934635,
+        451.1853641605639,
+        689.2410869766709,
+        1028.7286275167135,
+        1477.2567121814564,
+        2062.990782176303
+      ]
+    },
+    {
+      "replicate": 10,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6406457171396797,
+      "selected_variance_ratio": 0.3451798904567353,
+      "plugin_variance_ratio": 1.127437773465397e-16,
+      "oracle_variance_ratio": -1.127437773465397e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.127437773465397e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 918.7276613230632,
+      "selected_second_moment": 588.5789414443745,
+      "bootstrap_bound": 19.024928857788932,
+      "proposal_at_start": [
+        0.6163603129892583,
+        0.28995933239971977,
+        0.04684017730551097,
+        0.04684017730551097
+      ],
+      "estimated_moment_at_start": [
+        217.9734132774824,
+        13941.394479014645,
+        363.8053608644425,
+        363.8053608644426
+      ],
+      "training_action_counts": [
+        8487,
+        493,
+        525,
+        495
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.2011174738817,
+        -220.58274320500482,
+        -330.14871987868867,
+        -434.4898038815578,
+        -479.3651267824887,
+        -498.86433596166535,
+        -504.1823167418705
+      ],
+      "audit_lower": [
+        0.0,
+        -310.02678443275727,
+        -440.55423803949043,
+        -619.9272589004265,
+        -848.4940312861477,
+        -1026.6003525587637,
+        -1205.196694587568,
+        -1409.5960960958969
+      ],
+      "audit_upper": [
+        0.0,
+        47.415168849978556,
+        2.3863517018826315,
+        -35.852617576759826,
+        -14.449970850150294,
+        74.64421172535094,
+        214.65831292897485,
+        408.66834649668806
+      ]
+    },
+    {
+      "replicate": 10,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.4782293524370942,
+      "selected_variance_ratio": 0.049222650488330605,
+      "plugin_variance_ratio": 1.127437773465397e-16,
+      "oracle_variance_ratio": -1.127437773465397e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.127437773465397e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 918.7276613230632,
+      "selected_second_moment": 439.36253454057453,
+      "bootstrap_bound": 19.024928857788932,
+      "proposal_at_start": [
+        0.6163603129892583,
+        0.28995933239971977,
+        0.04684017730551097,
+        0.04684017730551097
+      ],
+      "estimated_moment_at_start": [
+        217.9734132774824,
+        13941.394479014645,
+        363.8053608644425,
+        363.8053608644426
+      ],
+      "training_action_counts": [
+        8487,
+        493,
+        525,
+        495
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.2011174738817,
+        -220.58274320500482,
+        -330.14871987868867,
+        -434.4898038815578,
+        -479.3651267824887,
+        -498.86433596166535,
+        -504.1823167418705
+      ],
+      "audit_lower": [
+        0.0,
+        -201.24280984561744,
+        -312.88568980326914,
+        -456.84553604692314,
+        -612.1408247934289,
+        -703.9576478448306,
+        -775.4488193007832,
+        -843.4004637442932
+      ],
+      "audit_upper": [
+        0.0,
+        -75.05476761556906,
+        -148.22168566876462,
+        -233.59675795538655,
+        -297.39092189520863,
+        -300.658853267734,
+        -271.46064282833083,
+        -216.4290298814634
+      ],
+      "deployment_true_mean": -20.360386651073025,
+      "deployment_selected_bias": 0.01773698252542033,
+      "deployment_on_policy_bias": 0.08940043844445711,
+      "deployment_empirical_variance_ratio": 0.04977923687185776,
+      "deployment_empirical_mse_ratio": 0.08327161490198706,
+      "deployment_ess_fraction": 0.8822060943914372
+    },
+    {
+      "replicate": 11,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 2.261000260642143e-16,
+      "oracle_variance_ratio": 1.1305001303210715e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 2.261000260642143e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 923.9689317758681,
+      "selected_second_moment": 923.9689317758681,
+      "bootstrap_bound": 19.0663556667055,
+      "proposal_at_start": [
+        0.6190938144227086,
+        0.2877717909274385,
+        0.04656719732492647,
+        0.04656719732492647
+      ],
+      "estimated_moment_at_start": [
+        223.4160284244627,
+        13950.689718038551,
+        365.30821713114665,
+        365.30821713114653
+      ],
+      "training_action_counts": [
+        8475,
+        502,
+        514,
+        509
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -131.25326471593928,
+        -219.24855603588253,
+        -328.60481629769265,
+        -433.0031340409646,
+        -477.96013952749104,
+        -497.49330360214526,
+        -502.8165617695595
+      ],
+      "audit_lower": [
+        0.0,
+        -634.1867711158222,
+        -827.575736832051,
+        -1119.2930445883862,
+        -1566.8184431257139,
+        -1992.8881224394067,
+        -2473.4221646481246,
+        -3057.878856185045
+      ],
+      "audit_upper": [
+        0.0,
+        350.24203911325566,
+        353.1120667530715,
+        407.68541314621626,
+        627.6814860209963,
+        954.367544936379,
+        1390.13512689052,
+        1960.1544963246224
+      ]
+    },
+    {
+      "replicate": 11,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6443551238610218,
+      "selected_variance_ratio": 0.3464717726456036,
+      "plugin_variance_ratio": 2.261000260642143e-16,
+      "oracle_variance_ratio": 1.1305001303210715e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 2.261000260642143e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 923.9689317758681,
+      "selected_second_moment": 595.3641154781754,
+      "bootstrap_bound": 19.0663556667055,
+      "proposal_at_start": [
+        0.6190938144227086,
+        0.2877717909274385,
+        0.04656719732492647,
+        0.04656719732492647
+      ],
+      "estimated_moment_at_start": [
+        223.4160284244627,
+        13950.689718038551,
+        365.30821713114665,
+        365.30821713114653
+      ],
+      "training_action_counts": [
+        8475,
+        502,
+        514,
+        509
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -131.25326471593928,
+        -219.24855603588253,
+        -328.60481629769265,
+        -433.0031340409646,
+        -477.96013952749104,
+        -497.49330360214526,
+        -502.8165617695595
+      ],
+      "audit_lower": [
+        0.0,
+        -313.81726538321425,
+        -447.1186027233134,
+        -630.1883266950888,
+        -862.1549146422419,
+        -1040.8833823633806,
+        -1218.1998370814563,
+        -1419.368216895045
+      ],
+      "audit_upper": [
+        0.0,
+        44.13315588043989,
+        -3.431725346725216,
+        -45.288302123881806,
+        -28.52154331670573,
+        56.947604925656606,
+        193.07247186271252,
+        382.0604322459254
+      ]
+    },
+    {
+      "replicate": 11,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.4827097285523965,
+      "selected_variance_ratio": 0.04943437454524467,
+      "plugin_variance_ratio": 2.261000260642143e-16,
+      "oracle_variance_ratio": 1.1305001303210715e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 2.261000260642143e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 923.9689317758681,
+      "selected_second_moment": 446.00879224837706,
+      "bootstrap_bound": 19.0663556667055,
+      "proposal_at_start": [
+        0.6190938144227086,
+        0.2877717909274385,
+        0.04656719732492647,
+        0.04656719732492647
+      ],
+      "estimated_moment_at_start": [
+        223.4160284244627,
+        13950.689718038551,
+        365.30821713114665,
+        365.30821713114653
+      ],
+      "training_action_counts": [
+        8475,
+        502,
+        514,
+        509
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -131.25326471593928,
+        -219.24855603588253,
+        -328.60481629769265,
+        -433.0031340409646,
+        -477.96013952749104,
+        -497.49330360214526,
+        -502.8165617695595
+      ],
+      "audit_lower": [
+        0.0,
+        -198.65544826638165,
+        -308.81210750553004,
+        -451.16014347648127,
+        -604.9027948982823,
+        -695.6115564134748,
+        -765.8854276313283,
+        -832.2511330798511
+      ],
+      "audit_upper": [
+        0.0,
+        -72.96695323856044,
+        -144.98026055523155,
+        -229.18840062977048,
+        -292.2271640096989,
+        -295.4847687431855,
+        -266.73291449849796,
+        -212.66458329720996
+      ],
+      "deployment_true_mean": -20.521997222646448,
+      "deployment_selected_bias": 0.0025244698654667275,
+      "deployment_on_policy_bias": -0.045704270887195975,
+      "deployment_empirical_variance_ratio": 0.0490355739830246,
+      "deployment_empirical_mse_ratio": 0.040486093754090784,
+      "deployment_ess_fraction": 0.8828350940246391
+    },
+    {
+      "replicate": 12,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": -4.501999564552303e-16,
+      "oracle_variance_ratio": -4.501999564552303e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -4.501999564552303e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 908.8180088393563,
+      "selected_second_moment": 908.8180088393563,
+      "bootstrap_bound": 18.82602955874499,
+      "proposal_at_start": [
+        0.6126843238543815,
+        0.2933336060709402,
+        0.046991035037339104,
+        0.04699103503733913
+      ],
+      "estimated_moment_at_start": [
+        209.781479572343,
+        13896.809114686146,
+        356.63295468604605,
+        356.63295468604656
+      ],
+      "training_action_counts": [
+        8477,
+        524,
+        512,
+        487
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.3555688548364,
+        -222.12180504051332,
+        -331.745336246086,
+        -435.73810333499176,
+        -480.36802872806595,
+        -499.7578240587527,
+        -505.05041633837465
+      ],
+      "audit_lower": [
+        0.0,
+        -646.8913275962816,
+        -849.2636068176229,
+        -1152.5224422254682,
+        -1615.801369809832,
+        -2058.1083590601706,
+        -2560.357968646708,
+        -3176.4254616068674
+      ],
+      "audit_upper": [
+        0.0,
+        342.0847877959222,
+        341.29347274754366,
+        392.9916648033112,
+        615.6370455555511,
+        952.2036524547366,
+        1405.7091026746689,
+        2004.4955636684383
+      ]
+    },
+    {
+      "replicate": 12,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6349705518382551,
+      "selected_variance_ratio": 0.3431441188560019,
+      "plugin_variance_ratio": -4.501999564552303e-16,
+      "oracle_variance_ratio": -4.501999564552303e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -4.501999564552303e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 908.8180088393563,
+      "selected_second_moment": 577.0726725932702,
+      "bootstrap_bound": 18.82602955874499,
+      "proposal_at_start": [
+        0.6126843238543815,
+        0.2933336060709402,
+        0.046991035037339104,
+        0.04699103503733913
+      ],
+      "estimated_moment_at_start": [
+        209.781479572343,
+        13896.809114686146,
+        356.63295468604605,
+        356.63295468604656
+      ],
+      "training_action_counts": [
+        8477,
+        524,
+        512,
+        487
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.3555688548364,
+        -222.12180504051332,
+        -331.745336246086,
+        -435.73810333499176,
+        -480.36802872806595,
+        -499.7578240587527,
+        -505.05041633837465
+      ],
+      "audit_lower": [
+        0.0,
+        -316.39273550775897,
+        -451.06853778955764,
+        -635.3894731278892,
+        -869.446285271576,
+        -1051.887027038636,
+        -1235.4534572595458,
+        -1446.5493696848464
+      ],
+      "audit_upper": [
+        0.0,
+        42.3818676178295,
+        -5.402192340429508,
+        -46.57959683110573,
+        -26.945372461957618,
+        62.83753301169338,
+        205.41789187080485,
+        404.28307349306056
+      ]
+    },
+    {
+      "replicate": 12,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.47143649877543703,
+      "selected_variance_ratio": 0.048871136052626725,
+      "plugin_variance_ratio": -4.501999564552303e-16,
+      "oracle_variance_ratio": -4.501999564552303e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -4.501999564552303e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 908.8180088393563,
+      "selected_second_moment": 428.4499801112903,
+      "bootstrap_bound": 18.82602955874499,
+      "proposal_at_start": [
+        0.6126843238543815,
+        0.2933336060709402,
+        0.046991035037339104,
+        0.04699103503733913
+      ],
+      "estimated_moment_at_start": [
+        209.781479572343,
+        13896.809114686146,
+        356.63295468604605,
+        356.63295468604656
+      ],
+      "training_action_counts": [
+        8477,
+        524,
+        512,
+        487
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.3555688548364,
+        -222.12180504051332,
+        -331.745336246086,
+        -435.73810333499176,
+        -480.36802872806595,
+        -499.7578240587527,
+        -505.05041633837465
+      ],
+      "audit_lower": [
+        0.0,
+        -197.59869151961217,
+        -306.42316097405455,
+        -446.3819190153237,
+        -597.407764200977,
+        -687.4331171086709,
+        -758.5325023697494,
+        -827.223300293693
+      ],
+      "audit_upper": [
+        0.0,
+        -71.84388010084913,
+        -142.39344113990325,
+        -224.01275694534507,
+        -283.35636979980535,
+        -283.8295893314772,
+        -252.29489069433407,
+        -194.75555798704028
+      ],
+      "deployment_true_mean": -20.093969057928348,
+      "deployment_selected_bias": 0.007933664267945062,
+      "deployment_on_policy_bias": -0.0377314287489412,
+      "deployment_empirical_variance_ratio": 0.04838945321713669,
+      "deployment_empirical_mse_ratio": 0.044575448033051406,
+      "deployment_ess_fraction": 0.8796536159617446
+    },
+    {
+      "replicate": 13,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": -2.2498671329163107e-16,
+      "oracle_variance_ratio": -1.1249335664581554e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2498671329163107e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 919.0465766732187,
+      "selected_second_moment": 919.0465766732187,
+      "bootstrap_bound": 19.10953480024526,
+      "proposal_at_start": [
+        0.6153952785998292,
+        0.29043830446887225,
+        0.04708320846564931,
+        0.04708320846564931
+      ],
+      "estimated_moment_at_start": [
+        216.87024805967886,
+        13960.381436100959,
+        366.8779401747748,
+        366.8779401747748
+      ],
+      "training_action_counts": [
+        8477,
+        521,
+        507,
+        495
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.61250957210711,
+        -221.2161794332868,
+        -331.00178315036806,
+        -435.50440984516007,
+        -480.44404532757176,
+        -499.9756882057136,
+        -505.3046735886732
+      ],
+      "audit_lower": [
+        0.0,
+        -614.0626650613377,
+        -793.4818241545488,
+        -1067.7909852101486,
+        -1500.2308965940738,
+        -1923.5868725742598,
+        -2409.439946392384,
+        -3007.3563798274854
+      ],
+      "audit_upper": [
+        0.0,
+        365.09570193983586,
+        378.29405475118875,
+        446.9447445167419,
+        684.530839841289,
+        1025.219801897665,
+        1476.4253649776097,
+        2066.705298410645
+      ]
+    },
+    {
+      "replicate": 13,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6398422108827887,
+      "selected_variance_ratio": 0.34494612765088073,
+      "plugin_variance_ratio": -2.2498671329163107e-16,
+      "oracle_variance_ratio": -1.1249335664581554e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2498671329163107e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 919.0465766732187,
+      "selected_second_moment": 588.0447935228507,
+      "bootstrap_bound": 19.10953480024526,
+      "proposal_at_start": [
+        0.6153952785998292,
+        0.29043830446887225,
+        0.04708320846564931,
+        0.04708320846564931
+      ],
+      "estimated_moment_at_start": [
+        216.87024805967886,
+        13960.381436100959,
+        366.8779401747748,
+        366.8779401747748
+      ],
+      "training_action_counts": [
+        8477,
+        521,
+        507,
+        495
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.61250957210711,
+        -221.2161794332868,
+        -331.00178315036806,
+        -435.50440984516007,
+        -480.44404532757176,
+        -499.9756882057136,
+        -505.3046735886732
+      ],
+      "audit_lower": [
+        0.0,
+        -324.99757326208874,
+        -465.4802242582836,
+        -657.4511543127328,
+        -899.0224209830071,
+        -1084.1737540584504,
+        -1267.6837481263105,
+        -1476.2954781915714
+      ],
+      "audit_upper": [
+        0.0,
+        36.29305433655509,
+        -16.296535239519415,
+        -63.983349038471204,
+        -51.836503002685845,
+        33.04360200488463,
+        171.14254719307735,
+        364.7685218186151
+      ]
+    },
+    {
+      "replicate": 13,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.47723645621238076,
+      "selected_variance_ratio": 0.049199284234877926,
+      "plugin_variance_ratio": -2.2498671329163107e-16,
+      "oracle_variance_ratio": -1.1249335664581554e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2498671329163107e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 919.0465766732187,
+      "selected_second_moment": 438.602531345647,
+      "bootstrap_bound": 19.10953480024526,
+      "proposal_at_start": [
+        0.6153952785998292,
+        0.29043830446887225,
+        0.04708320846564931,
+        0.04708320846564931
+      ],
+      "estimated_moment_at_start": [
+        216.87024805967886,
+        13960.381436100959,
+        366.8779401747748,
+        366.8779401747748
+      ],
+      "training_action_counts": [
+        8477,
+        521,
+        507,
+        495
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.61250957210711,
+        -221.2161794332868,
+        -331.00178315036806,
+        -435.50440984516007,
+        -480.44404532757176,
+        -499.9756882057136,
+        -505.3046735886732
+      ],
+      "audit_lower": [
+        0.0,
+        -202.9540519629104,
+        -315.657391804969,
+        -460.90289694702267,
+        -617.4996576185639,
+        -710.0754471925856,
+        -782.1918294973053,
+        -850.8037193245077
+      ],
+      "audit_upper": [
+        0.0,
+        -76.35670553692592,
+        -150.37760457330637,
+        -236.75089161194072,
+        -301.4010756724999,
+        -304.9281449448449,
+        -275.66994591419405,
+        -220.2962447639007
+      ],
+      "deployment_true_mean": -20.34064657488905,
+      "deployment_selected_bias": 0.006841440388601683,
+      "deployment_on_policy_bias": -0.07234261030173883,
+      "deployment_empirical_variance_ratio": 0.04841208865837206,
+      "deployment_empirical_mse_ratio": 0.028579854773289323,
+      "deployment_ess_fraction": 0.8812845350900924
+    },
+    {
+      "replicate": 14,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 5.628728048111093e-16,
+      "oracle_variance_ratio": 3.3772368288666557e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 5.628728048111093e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 917.8105449325469,
+      "selected_second_moment": 917.8105449325469,
+      "bootstrap_bound": 19.052783526637814,
+      "proposal_at_start": [
+        0.6153875582343022,
+        0.29061202201951225,
+        0.04700020987309269,
+        0.04700020987309269
+      ],
+      "estimated_moment_at_start": [
+        216.4079867460027,
+        13947.644095563262,
+        364.8155142025213,
+        364.8155142025213
+      ],
+      "training_action_counts": [
+        8525,
+        526,
+        482,
+        467
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.57075666231367,
+        -221.12589126280454,
+        -330.82804456458575,
+        -435.2261622911608,
+        -480.11231734099573,
+        -499.618532387482,
+        -504.94017809124466
+      ],
+      "audit_lower": [
+        0.0,
+        -603.6104122009006,
+        -776.1643175273321,
+        -1041.7330801007242,
+        -1465.2019451194437,
+        -1883.9176441479062,
+        -2366.8693420364934,
+        -2962.7387572776993
+      ],
+      "audit_upper": [
+        0.0,
+        370.9856621971913,
+        388.4018321580433,
+        462.39537606229607,
+        705.3993879791379,
+        1048.817916194093,
+        1501.6581647740456,
+        2093.0159550333115
+      ]
+    },
+    {
+      "replicate": 14,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6395464767852505,
+      "selected_variance_ratio": 0.3448173488289861,
+      "plugin_variance_ratio": 5.628728048111093e-16,
+      "oracle_variance_ratio": 3.3772368288666557e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 5.628728048111093e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 917.8105449325469,
+      "selected_second_moment": 586.9825003679612,
+      "bootstrap_bound": 19.052783526637814,
+      "proposal_at_start": [
+        0.6153875582343022,
+        0.29061202201951225,
+        0.04700020987309269,
+        0.04700020987309269
+      ],
+      "estimated_moment_at_start": [
+        216.4079867460027,
+        13947.644095563262,
+        364.8155142025213,
+        364.8155142025213
+      ],
+      "training_action_counts": [
+        8525,
+        526,
+        482,
+        467
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.57075666231367,
+        -221.12589126280454,
+        -330.82804456458575,
+        -435.2261622911608,
+        -480.11231734099573,
+        -499.618532387482,
+        -504.94017809124466
+      ],
+      "audit_lower": [
+        0.0,
+        -314.68158175662813,
+        -448.2465029941069,
+        -631.4346504623475,
+        -864.065015901991,
+        -1044.6809645734086,
+        -1225.4451129119368,
+        -1432.2134237856708
+      ],
+      "audit_upper": [
+        0.0,
+        44.103231400687434,
+        -3.1222960296375106,
+        -44.01509296082986,
+        -24.98992640595634,
+        63.33821306943429,
+        203.4839900028059,
+        398.44049751329624
+      ]
+    },
+    {
+      "replicate": 14,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 4,
+      "selected_interpolation": 0.4,
+      "selected_ratio": 0.5257995621273375,
+      "selected_variance_ratio": 0.13806391098370177,
+      "plugin_variance_ratio": 5.628728048111093e-16,
+      "oracle_variance_ratio": 3.3772368288666557e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 5.628728048111093e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 917.8105449325469,
+      "selected_second_moment": 482.5843826413861,
+      "bootstrap_bound": 19.052783526637814,
+      "proposal_at_start": [
+        0.6153875582343022,
+        0.29061202201951225,
+        0.04700020987309269,
+        0.04700020987309269
+      ],
+      "estimated_moment_at_start": [
+        216.4079867460027,
+        13947.644095563262,
+        364.8155142025213,
+        364.8155142025213
+      ],
+      "training_action_counts": [
+        8525,
+        526,
+        482,
+        467
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.57075666231367,
+        -221.12589126280454,
+        -330.82804456458575,
+        -435.2261622911608,
+        -480.11231734099573,
+        -499.618532387482,
+        -504.94017809124466
+      ],
+      "audit_lower": [
+        0.0,
+        -191.28797263531334,
+        -296.1114504003466,
+        -431.36144942540284,
+        -577.7929473977954,
+        -665.2166170868386,
+        -734.2158392847243,
+        -800.7367124963664
+      ],
+      "audit_upper": [
+        0.0,
+        -66.28470210946493,
+        -133.4637315073637,
+        -211.16532061010238,
+        -267.01162807074564,
+        -266.09181413775315,
+        -234.15782700253618,
+        -177.00477606843396
+      ],
+      "deployment_true_mean": -20.31921176722419,
+      "deployment_selected_bias": 0.0008462103934796517,
+      "deployment_on_policy_bias": -0.06993405300675803,
+      "deployment_empirical_variance_ratio": 0.13643617052447587,
+      "deployment_empirical_mse_ratio": 0.1653120725634204,
+      "deployment_ess_fraction": 0.9301262601639603
+    },
+    {
+      "replicate": 15,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 1.1134436276308213e-16,
+      "oracle_variance_ratio": -1.1134436276308213e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1134436276308213e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 961.957199357008,
+      "selected_second_moment": 961.957199357008,
+      "bootstrap_bound": 20.548991793056015,
+      "proposal_at_start": [
+        0.6221488468187106,
+        0.28126588966072136,
+        0.048292631760284026,
+        0.04829263176028405
+      ],
+      "estimated_moment_at_start": [
+        241.85162044991372,
+        14285.399050679973,
+        421.1336944060547,
+        421.1336944060551
+      ],
+      "training_action_counts": [
+        8488,
+        521,
+        507,
+        484
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -131.29494543914916,
+        -220.08415125431554,
+        -331.2977101565591,
+        -438.3870941609831,
+        -484.787272720269,
+        -505.0033808081217,
+        -510.51905503073465
+      ],
+      "audit_lower": [
+        0.0,
+        -630.1152876882439,
+        -815.6761497466639,
+        -1098.4361059090108,
+        -1536.7333501238818,
+        -1955.7510755844555,
+        -2427.880122677068,
+        -3000.4052510990073
+      ],
+      "audit_upper": [
+        0.0,
+        367.5613112340852,
+        375.5809085232058,
+        435.9919525222551,
+        660.2841709005198,
+        986.7021601815295,
+        1418.6320993202519,
+        1980.398729730348
+      ]
+    },
+    {
+      "replicate": 15,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6556003631159418,
+      "selected_variance_ratio": 0.3510571115967179,
+      "plugin_variance_ratio": 1.1134436276308213e-16,
+      "oracle_variance_ratio": -1.1134436276308213e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1134436276308213e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 961.957199357008,
+      "selected_second_moment": 630.6594892004489,
+      "bootstrap_bound": 20.548991793056015,
+      "proposal_at_start": [
+        0.6221488468187106,
+        0.28126588966072136,
+        0.048292631760284026,
+        0.04829263176028405
+      ],
+      "estimated_moment_at_start": [
+        241.85162044991372,
+        14285.399050679973,
+        421.1336944060547,
+        421.1336944060551
+      ],
+      "training_action_counts": [
+        8488,
+        521,
+        507,
+        484
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -131.29494543914916,
+        -220.08415125431554,
+        -331.2977101565591,
+        -438.3870941609831,
+        -484.787272720269,
+        -505.0033808081217,
+        -510.51905503073465
+      ],
+      "audit_lower": [
+        0.0,
+        -312.8095939476774,
+        -444.3367434613738,
+        -626.14147841267,
+        -857.3986009762746,
+        -1035.0227339455091,
+        -1210.12453078135,
+        -1407.4790168262703
+      ],
+      "audit_upper": [
+        0.0,
+        50.23509496543912,
+        4.1997529321025695,
+        -36.389113217721615,
+        -19.236297732004005,
+        65.67345852109031,
+        200.4429427048612,
+        386.883016204577
+      ]
+    },
+    {
+      "replicate": 15,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 4,
+      "selected_interpolation": 0.4,
+      "selected_ratio": 0.5442758841515921,
+      "selected_variance_ratio": 0.1412914173505415,
+      "plugin_variance_ratio": 1.1134436276308213e-16,
+      "oracle_variance_ratio": -1.1134436276308213e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1134436276308213e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 961.957199357008,
+      "selected_second_moment": 523.5701051960249,
+      "bootstrap_bound": 20.548991793056015,
+      "proposal_at_start": [
+        0.6221488468187106,
+        0.28126588966072136,
+        0.048292631760284026,
+        0.04829263176028405
+      ],
+      "estimated_moment_at_start": [
+        241.85162044991372,
+        14285.399050679973,
+        421.1336944060547,
+        421.1336944060551
+      ],
+      "training_action_counts": [
+        8488,
+        521,
+        507,
+        484
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -131.29494543914916,
+        -220.08415125431554,
+        -331.2977101565591,
+        -438.3870941609831,
+        -484.787272720269,
+        -505.0033808081217,
+        -510.51905503073465
+      ],
+      "audit_lower": [
+        0.0,
+        -186.08969284253703,
+        -287.9359626876026,
+        -420.62058772150317,
+        -565.2378498823007,
+        -651.1177445441614,
+        -717.838443910869,
+        -780.9006244297601
+      ],
+      "audit_upper": [
+        0.0,
+        -60.361822847076795,
+        -125.0458056399745,
+        -200.62256691555652,
+        -255.54641258783505,
+        -254.88506472396932,
+        -223.88359106633374,
+        -168.57054059081474
+      ],
+      "deployment_true_mean": -21.247073782671187,
+      "deployment_selected_bias": -0.03858735085053411,
+      "deployment_on_policy_bias": 0.006884292941112591,
+      "deployment_empirical_variance_ratio": 0.1428346453415092,
+      "deployment_empirical_mse_ratio": 0.16840969106801262,
+      "deployment_ess_fraction": 0.9329372467958961
+    },
+    {
+      "replicate": 16,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 0.0,
+      "oracle_variance_ratio": -1.138115123339852e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 0.0,
+      "covered_violation": false,
+      "baseline_second_moment": 933.7900919550907,
+      "selected_second_moment": 933.7900919550907,
+      "bootstrap_bound": 19.082761071227985,
+      "proposal_at_start": [
+        0.6248078954915345,
+        0.28340749033830565,
+        0.04589230708507999,
+        0.04589230708507999
+      ],
+      "estimated_moment_at_start": [
+        234.6836368204241,
+        13954.371576050065,
+        365.90421855200185,
+        365.9042185520018
+      ],
+      "training_action_counts": [
+        8458,
+        485,
+        527,
+        530
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -129.2059846825648,
+        -216.31765853284446,
+        -325.1125981921755,
+        -429.4901418034392,
+        -474.5517756242835,
+        -494.12618134761,
+        -499.4522759173812
+      ],
+      "audit_lower": [
+        0.0,
+        -642.9360994033834,
+        -842.6152005954511,
+        -1142.0844693107251,
+        -1593.894242221122,
+        -2014.9521569882495,
+        -2482.2448169429776,
+        -3043.3734277873473
+      ],
+      "audit_upper": [
+        0.0,
+        342.1963177541121,
+        338.76817403283275,
+        383.7336813834836,
+        588.8215100915344,
+        900.2043076094242,
+        1316.2724711482797,
+        1858.406521050526
+      ]
+    },
+    {
+      "replicate": 16,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6518354596036865,
+      "selected_variance_ratio": 0.3490617344870099,
+      "plugin_variance_ratio": 0.0,
+      "oracle_variance_ratio": -1.138115123339852e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 0.0,
+      "covered_violation": false,
+      "baseline_second_moment": 933.7900919550907,
+      "selected_second_moment": 608.6774937629152,
+      "bootstrap_bound": 19.082761071227985,
+      "proposal_at_start": [
+        0.6248078954915345,
+        0.28340749033830565,
+        0.04589230708507999,
+        0.04589230708507999
+      ],
+      "estimated_moment_at_start": [
+        234.6836368204241,
+        13954.371576050065,
+        365.90421855200185,
+        365.9042185520018
+      ],
+      "training_action_counts": [
+        8458,
+        485,
+        527,
+        530
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -129.2059846825648,
+        -216.31765853284446,
+        -325.1125981921755,
+        -429.4901418034392,
+        -474.5517756242835,
+        -494.12618134761,
+        -499.4522759173812
+      ],
+      "audit_lower": [
+        0.0,
+        -300.9329521980873,
+        -425.94979334011805,
+        -598.7809978663211,
+        -819.4258395597703,
+        -990.0089469629427,
+        -1158.8899503442044,
+        -1349.4732759184192
+      ],
+      "audit_upper": [
+        0.0,
+        53.08652319746233,
+        11.083845870423232,
+        -24.482983298199372,
+        -3.1851847964431386,
+        82.0626255597233,
+        214.6938076951791,
+        396.56598109276933
+      ]
+    },
+    {
+      "replicate": 16,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.4918003738605674,
+      "selected_variance_ratio": 0.04985561482798552,
+      "plugin_variance_ratio": 0.0,
+      "oracle_variance_ratio": -1.138115123339852e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 0.0,
+      "covered_violation": false,
+      "baseline_second_moment": 933.7900919550907,
+      "selected_second_moment": 459.2383163308072,
+      "bootstrap_bound": 19.082761071227985,
+      "proposal_at_start": [
+        0.6248078954915345,
+        0.28340749033830565,
+        0.04589230708507999,
+        0.04589230708507999
+      ],
+      "estimated_moment_at_start": [
+        234.6836368204241,
+        13954.371576050065,
+        365.90421855200185,
+        365.9042185520018
+      ],
+      "training_action_counts": [
+        8458,
+        485,
+        527,
+        530
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -129.2059846825648,
+        -216.31765853284446,
+        -325.1125981921755,
+        -429.4901418034392,
+        -474.5517756242835,
+        -494.12618134761,
+        -499.4522759173812
+      ],
+      "audit_lower": [
+        0.0,
+        -192.7693993856978,
+        -299.4743363477063,
+        -437.97808713705615,
+        -588.0034300843505,
+        -676.2294813273759,
+        -743.9595729899722,
+        -807.1457927827652
+      ],
+      "audit_upper": [
+        0.0,
+        -68.28674523066769,
+        -137.60902793928156,
+        -218.99934410545356,
+        -280.09532332479625,
+        -283.20653097935497,
+        -255.37038659067105,
+        -203.34618969606322
+      ],
+      "deployment_true_mean": -20.840772923231746,
+      "deployment_selected_bias": 0.014152772160301197,
+      "deployment_on_policy_bias": -0.15836431487808866,
+      "deployment_empirical_variance_ratio": 0.04827041539496285,
+      "deployment_empirical_mse_ratio": 0.048444974188779674,
+      "deployment_ess_fraction": 0.8863237176239541
+    },
+    {
+      "replicate": 17,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 1.1016713673051067e-16,
+      "oracle_variance_ratio": 1.1016713673051067e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1016713673051067e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 956.3657323114566,
+      "selected_second_moment": 956.3657323114566,
+      "bootstrap_bound": 20.774089941111612,
+      "proposal_at_start": [
+        0.6159106804202177,
+        0.28528118138409814,
+        0.04940406909784217,
+        0.049404069097842174
+      ],
+      "estimated_moment_at_start": [
+        231.22586469211072,
+        14336.562527436747,
+        429.95620951356915,
+        429.95620951356926
+      ],
+      "training_action_counts": [
+        8492,
+        502,
+        507,
+        499
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.7628137904826,
+        -223.7590797619605,
+        -335.98392793292817,
+        -443.5864289212701,
+        -490.1275297110891,
+        -510.4241468444636,
+        -515.9743690158491
+      ],
+      "audit_lower": [
+        0.0,
+        -609.2432325888458,
+        -779.4627659968423,
+        -1043.2826987376634,
+        -1466.7431604941567,
+        -1886.5934376861755,
+        -2370.983240239031,
+        -2968.3720395641485
+      ],
+      "audit_upper": [
+        0.0,
+        385.53696950999847,
+        405.60675057022735,
+        483.06803885732603,
+        730.5185986528912,
+        1077.5697984220064,
+        1534.0119462317211,
+        2129.161187281894
+      ]
+    },
+    {
+      "replicate": 17,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6486867768454199,
+      "selected_variance_ratio": 0.3488360118085483,
+      "plugin_variance_ratio": 1.1016713673051067e-16,
+      "oracle_variance_ratio": 1.1016713673051067e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1016713673051067e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 956.3657323114566,
+      "selected_second_moment": 620.3818043785284,
+      "bootstrap_bound": 20.774089941111612,
+      "proposal_at_start": [
+        0.6159106804202177,
+        0.28528118138409814,
+        0.04940406909784217,
+        0.049404069097842174
+      ],
+      "estimated_moment_at_start": [
+        231.22586469211072,
+        14336.562527436747,
+        429.95620951356915,
+        429.95620951356926
+      ],
+      "training_action_counts": [
+        8492,
+        502,
+        507,
+        499
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.7628137904826,
+        -223.7590797619605,
+        -335.98392793292817,
+        -443.5864289212701,
+        -490.1275297110891,
+        -510.4241468444636,
+        -515.9743690158491
+      ],
+      "audit_lower": [
+        0.0,
+        -304.40754040389675,
+        -429.4728154333888,
+        -602.8439410075522,
+        -826.6067380726927,
+        -1003.1505731838266,
+        -1181.550201497494,
+        -1386.6933374153532
+      ],
+      "audit_upper": [
+        0.0,
+        58.74107023713401,
+        18.683129200154838,
+        -13.458982481227395,
+        14.456414963312739,
+        107.78576654273581,
+        251.60000895458035,
+        449.7077141284393
+      ]
+    },
+    {
+      "replicate": 17,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 4,
+      "selected_interpolation": 0.4,
+      "selected_ratio": 0.53617490261894,
+      "selected_variance_ratio": 0.14029367434015996,
+      "plugin_variance_ratio": 1.1016713673051067e-16,
+      "oracle_variance_ratio": 1.1016713673051067e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1016713673051067e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 956.3657323114566,
+      "selected_second_moment": 512.7793033901864,
+      "bootstrap_bound": 20.774089941111612,
+      "proposal_at_start": [
+        0.6159106804202177,
+        0.28528118138409814,
+        0.04940406909784217,
+        0.049404069097842174
+      ],
+      "estimated_moment_at_start": [
+        231.22586469211072,
+        14336.562527436747,
+        429.95620951356915,
+        429.95620951356926
+      ],
+      "training_action_counts": [
+        8492,
+        502,
+        507,
+        499
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -133.7628137904826,
+        -223.7590797619605,
+        -335.98392793292817,
+        -443.5864289212701,
+        -490.1275297110891,
+        -510.4241468444636,
+        -515.9743690158491
+      ],
+      "audit_lower": [
+        0.0,
+        -185.77658720815418,
+        -286.8510868497605,
+        -418.11379643620074,
+        -561.2253144462031,
+        -647.0465017168565,
+        -714.8870734336145,
+        -780.3324055884195
+      ],
+      "audit_upper": [
+        0.0,
+        -59.30030930946414,
+        -122.93287684588252,
+        -196.61696542389308,
+        -248.66424574317645,
+        -245.57727620354268,
+        -211.90326769391189,
+        -153.0800511308102
+      ],
+      "deployment_true_mean": -20.98550364646051,
+      "deployment_selected_bias": 0.04239326476421468,
+      "deployment_on_policy_bias": -0.04224351272435811,
+      "deployment_empirical_variance_ratio": 0.1378592128357725,
+      "deployment_empirical_mse_ratio": 0.1738344619650714,
+      "deployment_ess_fraction": 0.9326957541926465
+    },
+    {
+      "replicate": 18,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": -2.2510779840440213e-16,
+      "oracle_variance_ratio": 0.0,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2510779840440213e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 954.7803271998066,
+      "selected_second_moment": 954.7803271998066,
+      "bootstrap_bound": 19.996258267862874,
+      "proposal_at_start": [
+        0.6251533427777412,
+        0.2805560477632561,
+        0.04714530472950146,
+        0.04714530472950146
+      ],
+      "estimated_moment_at_start": [
+        243.27864019810278,
+        14160.154006999208,
+        399.8578268142905,
+        399.85782681429055
+      ],
+      "training_action_counts": [
+        8499,
+        498,
+        509,
+        494
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -129.76563328916177,
+        -217.59174666544027,
+        -327.6673145385512,
+        -433.6953159785294,
+        -479.6109539984651,
+        -499.59063419218757,
+        -505.03287103976595
+      ],
+      "audit_lower": [
+        0.0,
+        -627.1130998924501,
+        -812.7842048489838,
+        -1095.0832951333346,
+        -1530.2663887166034,
+        -1943.3591101577213,
+        -2406.054096990365,
+        -2964.164805611609
+      ],
+      "audit_upper": [
+        0.0,
+        362.2269191281408,
+        368.56360750879594,
+        425.9548516264297,
+        644.0653754276661,
+        962.6094956617599,
+        1383.5384972957265,
+        1929.3851846798732
+      ]
+    },
+    {
+      "replicate": 18,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6568139233664998,
+      "selected_variance_ratio": 0.3511960640028301,
+      "plugin_variance_ratio": -2.2510779840440213e-16,
+      "oracle_variance_ratio": 0.0,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2510779840440213e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 954.7803271998066,
+      "selected_second_moment": 627.1130126612554,
+      "bootstrap_bound": 19.996258267862874,
+      "proposal_at_start": [
+        0.6251533427777412,
+        0.2805560477632561,
+        0.04714530472950146,
+        0.04714530472950146
+      ],
+      "estimated_moment_at_start": [
+        243.27864019810278,
+        14160.154006999208,
+        399.8578268142905,
+        399.85782681429055
+      ],
+      "training_action_counts": [
+        8499,
+        498,
+        509,
+        494
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -129.76563328916177,
+        -217.59174666544027,
+        -327.6673145385512,
+        -433.6953159785294,
+        -479.6109539984651,
+        -499.59063419218757,
+        -505.03287103976595
+      ],
+      "audit_lower": [
+        0.0,
+        -304.5478893022033,
+        -431.20884747053094,
+        -606.6609174139145,
+        -830.6070476001626,
+        -1003.11124848575,
+        -1173.2145770017494,
+        -1364.5931799528776
+      ],
+      "audit_upper": [
+        0.0,
+        53.839908915522656,
+        10.880115297794106,
+        -26.114629567940142,
+        -6.366172270031996,
+        78.24662851419828,
+        210.70797587244653,
+        392.67944248698217
+      ]
+    },
+    {
+      "replicate": 18,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.49767402999905225,
+      "selected_variance_ratio": 0.050337153280660484,
+      "plugin_variance_ratio": -2.2510779840440213e-16,
+      "oracle_variance_ratio": 0.0,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": -2.2510779840440213e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 954.7803271998066,
+      "selected_second_moment": 475.1693732013415,
+      "bootstrap_bound": 19.996258267862874,
+      "proposal_at_start": [
+        0.6251533427777412,
+        0.2805560477632561,
+        0.04714530472950146,
+        0.04714530472950146
+      ],
+      "estimated_moment_at_start": [
+        243.27864019810278,
+        14160.154006999208,
+        399.8578268142905,
+        399.85782681429055
+      ],
+      "training_action_counts": [
+        8499,
+        498,
+        509,
+        494
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -129.76563328916177,
+        -217.59174666544027,
+        -327.6673145385512,
+        -433.6953159785294,
+        -479.6109539984651,
+        -499.59063419218757,
+        -505.03287103976595
+      ],
+      "audit_lower": [
+        0.0,
+        -192.0090508696048,
+        -298.20679321807995,
+        -436.5051401340937,
+        -586.7662227795013,
+        -675.1919466049505,
+        -742.9703271441256,
+        -806.0574987223998
+      ],
+      "audit_upper": [
+        0.0,
+        -66.46012031520914,
+        -135.1873987109583,
+        -216.1084043113933,
+        -276.94398996448064,
+        -279.8576145877287,
+        -251.7379649094583,
+        -199.33127451561074
+      ],
+      "deployment_true_mean": -21.207250084818654,
+      "deployment_selected_bias": -0.028002603615831845,
+      "deployment_on_policy_bias": 0.06650553609662424,
+      "deployment_empirical_variance_ratio": 0.05138377857089344,
+      "deployment_empirical_mse_ratio": 0.049573886093374354,
+      "deployment_ess_fraction": 0.885943731754433
+    },
+    {
+      "replicate": 19,
+      "audit_size": 1000,
+      "covered": true,
+      "strictly_certified": false,
+      "selected_index": 0,
+      "selected_interpolation": 0.0,
+      "selected_ratio": 1.0,
+      "selected_variance_ratio": 1.0,
+      "plugin_variance_ratio": 1.1167859421392617e-16,
+      "oracle_variance_ratio": -1.1167859421392617e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1167859421392617e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 940.1224628966957,
+      "selected_second_moment": 940.1224628966957,
+      "bootstrap_bound": 19.898693832687748,
+      "proposal_at_start": [
+        0.61781554315543,
+        0.28632602132575163,
+        0.04792921775940916,
+        0.04792921775940918
+      ],
+      "estimated_moment_at_start": [
+        227.76623906887468,
+        14138.103937873619,
+        396.1596279450671,
+        396.15962794506726
+      ],
+      "training_action_counts": [
+        8530,
+        493,
+        482,
+        495
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.3632353657125,
+        -221.28167484015376,
+        -331.9957498315854,
+        -437.93710962621003,
+        -483.65951209506056,
+        -503.55964048626583,
+        -508.99117472701596
+      ],
+      "audit_lower": [
+        0.0,
+        -608.288266454008,
+        -781.0998402318075,
+        -1047.415125437084,
+        -1470.9895531581033,
+        -1887.4322496663008,
+        -2365.292164908879,
+        -2952.19775415093
+      ],
+      "audit_upper": [
+        0.0,
+        376.0579229946307,
+        393.122229147362,
+        466.1433212564085,
+        706.6704624841782,
+        1046.4922057045796,
+        1493.7116944240347,
+        2076.095025672898
+      ]
+    },
+    {
+      "replicate": 19,
+      "audit_size": 3000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 3,
+      "selected_interpolation": 0.2,
+      "selected_ratio": 0.6468590391844872,
+      "selected_variance_ratio": 0.3477377087930011,
+      "plugin_variance_ratio": 1.1167859421392617e-16,
+      "oracle_variance_ratio": -1.1167859421392617e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1167859421392617e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 940.1224628966957,
+      "selected_second_moment": 608.1267130651103,
+      "bootstrap_bound": 19.898693832687748,
+      "proposal_at_start": [
+        0.61781554315543,
+        0.28632602132575163,
+        0.04792921775940916,
+        0.04792921775940918
+      ],
+      "estimated_moment_at_start": [
+        227.76623906887468,
+        14138.103937873619,
+        396.1596279450671,
+        396.15962794506726
+      ],
+      "training_action_counts": [
+        8530,
+        493,
+        482,
+        495
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.3632353657125,
+        -221.28167484015376,
+        -331.9957498315854,
+        -437.93710962621003,
+        -483.65951209506056,
+        -503.55964048626583,
+        -508.99117472701596
+      ],
+      "audit_lower": [
+        0.0,
+        -301.7932838567036,
+        -426.058208886073,
+        -598.019192657872,
+        -819.3821175695387,
+        -993.4966620159029,
+        -1168.935661591723,
+        -1370.0884040510991
+      ],
+      "audit_upper": [
+        0.0,
+        56.922448471343245,
+        16.846478838550894,
+        -15.43451995187013,
+        11.652122521395825,
+        103.36316753604672,
+        244.57883285895008,
+        438.71895817679126
+      ]
+    },
+    {
+      "replicate": 19,
+      "audit_size": 10000,
+      "covered": true,
+      "strictly_certified": true,
+      "selected_index": 5,
+      "selected_interpolation": 0.6,
+      "selected_ratio": 0.48553562840652287,
+      "selected_variance_ratio": 0.04976837298906297,
+      "plugin_variance_ratio": 1.1167859421392617e-16,
+      "oracle_variance_ratio": -1.1167859421392617e-16,
+      "empirical_selected_index": 7,
+      "empirical_selected_interpolation": 1.0,
+      "empirical_selected_variance_ratio": 1.1167859421392617e-16,
+      "covered_violation": false,
+      "baseline_second_moment": 940.1224628966957,
+      "selected_second_moment": 456.4629508016351,
+      "bootstrap_bound": 19.898693832687748,
+      "proposal_at_start": [
+        0.61781554315543,
+        0.28632602132575163,
+        0.04792921775940916,
+        0.04792921775940918
+      ],
+      "estimated_moment_at_start": [
+        227.76623906887468,
+        14138.103937873619,
+        396.1596279450671,
+        396.15962794506726
+      ],
+      "training_action_counts": [
+        8530,
+        493,
+        482,
+        495
+      ],
+      "reachable_bootstrap_states": 2,
+      "true_differences": [
+        0.0,
+        -132.3632353657125,
+        -221.28167484015376,
+        -331.9957498315854,
+        -437.93710962621003,
+        -483.65951209506056,
+        -503.55964048626583,
+        -508.99117472701596
+      ],
+      "audit_lower": [
+        0.0,
+        -199.07150939970302,
+        -309.38607530972774,
+        -452.20001540482605,
+        -606.7763938210012,
+        -698.1462581876483,
+        -769.0420396972145,
+        -836.1155963965186
+      ],
+      "audit_upper": [
+        0.0,
+        -72.1313349160913,
+        -144.04788386431036,
+        -228.23885932200272,
+        -291.2004465168151,
+        -294.10995255936933,
+        -264.69387022788607,
+        -209.57155434648757
+      ],
+      "deployment_true_mean": -20.763701215575214,
+      "deployment_selected_bias": 0.014081519627033856,
+      "deployment_on_policy_bias": 0.05762677037427011,
+      "deployment_empirical_variance_ratio": 0.05025509404622187,
+      "deployment_empirical_mse_ratio": 0.05835384699915396,
+      "deployment_ess_fraction": 0.8836629855164476
+    }
+  ],
+  "deployment_summary": {
+    "audit_size_used_for_selection": 10000,
+    "deployment_samples_per_replicate": 100000,
+    "mse_batch_size": 1000,
+    "mean_absolute_selected_bias": 0.02045621383710099,
+    "mean_absolute_on_policy_bias": 0.05961441063144139,
+    "mean_empirical_variance_ratio": 0.08069792414167731,
+    "mean_empirical_mse_ratio": 0.08432914221254931,
+    "mean_ess_fraction": 0.9005826208873474
+  }
+}

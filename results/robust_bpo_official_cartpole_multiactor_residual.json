@@ -1,0 +1,342 @@
+{
+  "config": {
+    "actor_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "checkpoint_steps": 8192,
+    "state_time_limit": 50,
+    "training_states": 20000,
+    "audit_sizes": [
+      10000,
+      30000
+    ],
+    "evaluation_states": 20000,
+    "bootstrap_cap": 20.0,
+    "residual_bound": 3.0,
+    "ridge_penalty": 0.001,
+    "delta": 0.05,
+    "ratio_cap": 2.0,
+    "candidate_interpolations": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "seed": 20260728
+  },
+  "upstream_commit": "e20ea9bf31aea0b67230fcbee387f1b9d8fa2034",
+  "estimand": "one-step contextual FQE target; clipped and unclipped targets are audited separately, and each fallback uses the identical target transformation",
+  "summary": {
+    "10000": {
+      "independently_trained_actor_proposals": 10,
+      "clipped_strict_count": 0,
+      "clipped_strict_rate_95_clopper_pearson": [
+        0.0,
+        0.3084971078187608
+      ],
+      "mean_clipped_variance_ratio_with_fallback": 1.0,
+      "mean_clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "mean_absolute_clipping_bias": 3.101786424117847e-05,
+      "unclipped_strict_count": 0,
+      "unclipped_strict_rate_95_clopper_pearson": [
+        0.0,
+        0.3084971078187608
+      ],
+      "mean_unclipped_variance_ratio_with_fallback": 1.0,
+      "mean_clip_rate": 0.0003375
+    },
+    "30000": {
+      "independently_trained_actor_proposals": 10,
+      "clipped_strict_count": 7,
+      "clipped_strict_rate_95_clopper_pearson": [
+        0.3475471499400027,
+        0.9332604888222655
+      ],
+      "mean_clipped_variance_ratio_with_fallback": 0.9906650003909787,
+      "mean_clipped_equal_sample_mse_ratio_to_raw_mean": 0.9906650004197346,
+      "mean_absolute_clipping_bias": 3.101786424117847e-05,
+      "unclipped_strict_count": 0,
+      "unclipped_strict_rate_95_clopper_pearson": [
+        0.0,
+        0.3084971078187608
+      ],
+      "mean_unclipped_variance_ratio_with_fallback": 1.0,
+      "mean_clip_rate": 0.0003375
+    }
+  },
+  "records": [
+    {
+      "actor_seed": 0,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": 2.58090970817193e-08,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 7.5e-05
+    },
+    {
+      "actor_seed": 0,
+      "audit_size": 30000,
+      "clipped_strict": true,
+      "clipped_selected_index": 4,
+      "clipped_variance_ratio": 0.9783528270165275,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 0.9783528270165275,
+      "clipped_bias_relative_to_raw_target": 2.58090970817193e-08,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 7.5e-05
+    },
+    {
+      "actor_seed": 1,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": -1.537303582210825e-06,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 5e-05
+    },
+    {
+      "actor_seed": 1,
+      "audit_size": 30000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": -1.537303582210825e-06,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 5e-05
+    },
+    {
+      "actor_seed": 2,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": 2.556101819095602e-08,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 7.5e-05
+    },
+    {
+      "actor_seed": 2,
+      "audit_size": 30000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": 2.556101819095602e-08,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 7.5e-05
+    },
+    {
+      "actor_seed": 3,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": 9.903945485945087e-06,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.001075
+    },
+    {
+      "actor_seed": 3,
+      "audit_size": 30000,
+      "clipped_strict": true,
+      "clipped_selected_index": 4,
+      "clipped_variance_ratio": 0.9888302305841165,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 0.9888302305852461,
+      "clipped_bias_relative_to_raw_target": 9.903945485945087e-06,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.001075
+    },
+    {
+      "actor_seed": 4,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": 1.0741183693596668e-06,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.000375
+    },
+    {
+      "actor_seed": 4,
+      "audit_size": 30000,
+      "clipped_strict": true,
+      "clipped_selected_index": 4,
+      "clipped_variance_ratio": 0.9872664025564216,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 0.9872664025564458,
+      "clipped_bias_relative_to_raw_target": 1.0741183693596668e-06,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.000375
+    },
+    {
+      "actor_seed": 5,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": -5.0797170974448136e-05,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.000125
+    },
+    {
+      "actor_seed": 5,
+      "audit_size": 30000,
+      "clipped_strict": true,
+      "clipped_selected_index": 2,
+      "clipped_variance_ratio": 0.9987851950490021,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 0.9987851950514397,
+      "clipped_bias_relative_to_raw_target": -5.0797170974448136e-05,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.000125
+    },
+    {
+      "actor_seed": 6,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": -3.9383974542062106e-05,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.0001
+    },
+    {
+      "actor_seed": 6,
+      "audit_size": 30000,
+      "clipped_strict": true,
+      "clipped_selected_index": 3,
+      "clipped_variance_ratio": 0.9971143885704994,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 0.997114388574781,
+      "clipped_bias_relative_to_raw_target": -3.9383974542062106e-05,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.0001
+    },
+    {
+      "actor_seed": 7,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": -0.00020628641723874352,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.000525
+    },
+    {
+      "actor_seed": 7,
+      "audit_size": 30000,
+      "clipped_strict": true,
+      "clipped_selected_index": 3,
+      "clipped_variance_ratio": 0.9953125858860289,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 0.9953125861655002,
+      "clipped_bias_relative_to_raw_target": -0.00020628641723874352,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.000525
+    },
+    {
+      "actor_seed": 8,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": 0.0,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.0
+    },
+    {
+      "actor_seed": 8,
+      "audit_size": 30000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": 0.0,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.0
+    },
+    {
+      "actor_seed": 9,
+      "audit_size": 10000,
+      "clipped_strict": false,
+      "clipped_selected_index": 0,
+      "clipped_variance_ratio": 1.0,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 1.0,
+      "clipped_bias_relative_to_raw_target": 1.1443421037427015e-06,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.000975
+    },
+    {
+      "actor_seed": 9,
+      "audit_size": 30000,
+      "clipped_strict": true,
+      "clipped_selected_index": 4,
+      "clipped_variance_ratio": 0.9609883742471912,
+      "clipped_equal_sample_mse_ratio_to_raw_mean": 0.9609883742474055,
+      "clipped_bias_relative_to_raw_target": 1.1443421037427015e-06,
+      "unclipped_strict": false,
+      "unclipped_selected_index": 0,
+      "unclipped_variance_ratio": 1.0,
+      "clip_rate": 0.000975
+    }
+  ]
+}

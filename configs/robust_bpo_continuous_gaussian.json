@@ -1,0 +1,18 @@
+{
+  "environment": "one-step continuous Gaussian action audit",
+  "target_mean": 0.0,
+  "target_standard_deviation": 1.0,
+  "outcome_floor": 0.05,
+  "outcome_scale": 0.90,
+  "outcome_slope": 3.0,
+  "outcome_location": 0.5,
+  "training_samples": 100,
+  "proposal_mean_clip": 1.5,
+  "ratio_cap": 3.0,
+  "candidate_interpolations": [0.0, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0],
+  "audit_sample_sizes": [100, 300, 500, 1000],
+  "evaluation_absolute_tolerance": 1e-11,
+  "replicates": 100,
+  "delta": 0.05,
+  "seed": 20260721
+}

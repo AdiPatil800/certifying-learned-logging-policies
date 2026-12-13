@@ -1,0 +1,14 @@
+{
+  "audit_sample_sizes": [500, 3000, 10000],
+  "anytime_audit": true,
+  "deployment_budgets": [10000, 50000, 100000, 1000000],
+  "delta": 0.05,
+  "dirichlet_pseudocount": 0.05,
+  "interpolations": [0.25, 0.5, 0.75, 1.0],
+  "replicates": 100,
+  "seed": 20260718,
+  "target_action_probabilities": [0.9, 0.1],
+  "target_mixture": 0.02,
+  "training_transitions_per_cell": [2, 5, 20, 100],
+  "transition_to_high_value_state": [0.02, 0.4]
+}

@@ -1,0 +1,23 @@
+{
+  "proposal_seeds": 20,
+  "seed": 20260727,
+  "block_lengths": [3, 5, 10],
+  "training_trajectories": 8000,
+  "training_size_sensitivity": [2000, 4000, 8000],
+  "audit_sample_sizes": [5000, 20000, 50000],
+  "evaluation_trajectories": 50000,
+  "direct_deployment_trajectories": 20000,
+  "flagship_deployment_budgets": [300000, 1000000, 4000000, 10000000],
+  "gamma": 0.95,
+  "reward_total_bound": 0.6,
+  "bootstrap_bound": 0.4,
+  "ridge_penalty": 0.01,
+  "ratio_cap": 1.1,
+  "ratio_cap_sensitivity": [1.05, 1.1, 1.25],
+  "candidate_interpolations": [0.0, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0],
+  "delta": 0.05,
+  "dynamics_force_noise_sd": 0.15,
+  "dynamics_state_noise_sd": [0.002, 0.01, 0.001, 0.01],
+  "audit_logger_sensitivity_seeds": 10,
+  "primary_outcome": "scalar strict-certification rate at K=5 and 50000 audits"
+}

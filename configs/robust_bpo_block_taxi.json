@@ -1,0 +1,15 @@
+{
+  "environment": "Taxi-v4",
+  "horizon": 50,
+  "block_length": 1,
+  "gamma": 0.95,
+  "epsilon": 0.2,
+  "training_episodes": 100000,
+  "audit_sizes": [3000, 10000, 30000, 100000],
+  "replicates": 10,
+  "seed": 20260713,
+  "delta": 0.05,
+  "minimum_action_count": 5,
+  "proposal_shrinkage": 1.0,
+  "candidate_interpolations": [0.0, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+}

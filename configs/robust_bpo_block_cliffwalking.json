@@ -1,0 +1,15 @@
+{
+  "environment": "CliffWalking-v1",
+  "horizon": 10,
+  "block_length": 1,
+  "gamma": 0.95,
+  "epsilon": 0.2,
+  "training_episodes": 10000,
+  "deployment_samples": 100000,
+  "mse_batch_size": 1000,
+  "audit_sizes": [1000, 3000, 10000],
+  "replicates": 20,
+  "seed": 20260712,
+  "delta": 0.05,
+  "candidate_interpolations": [0.0, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+}

@@ -1,0 +1,16 @@
+name: robust-bpo-audit
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - pandas=2.3
+  - matplotlib=3.10.9
+  - scikit-learn=1.9.0
+  - cvxpy=1.9.1
+  - gymnasium>=1.1
+  - jax=0.4.30
+  - optax>=0.1.9
+  - ruamel.yaml<0.18
+  - pytest

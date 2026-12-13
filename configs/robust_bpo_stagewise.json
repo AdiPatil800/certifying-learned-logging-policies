@@ -1,0 +1,11 @@
+{
+  "delta": 0.05,
+  "gamma": 0.9,
+  "horizon": 3,
+  "interpolation_grid_size": 201,
+  "replicates": 30,
+  "reward_by_action": [0.05, 1.0],
+  "sample_sizes": [1000, 3000, 10000, 30000],
+  "seed": 20260713,
+  "target_action_probabilities": [0.9, 0.1]
+}

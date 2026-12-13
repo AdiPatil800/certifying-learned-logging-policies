@@ -1,0 +1,17 @@
+{
+  "actor_seed": 0,
+  "checkpoint_steps": 8192,
+  "state_time_limit": 50,
+  "replicates": 5,
+  "training_states": 20000,
+  "audit_sizes": [10000, 30000, 100000],
+  "evaluation_states": 20000,
+  "deployment_states": 30000,
+  "bootstrap_cap": 20.0,
+  "residual_bound": 3.0,
+  "ridge_penalty": 0.001,
+  "delta": 0.05,
+  "ratio_cap": 2.0,
+  "candidate_interpolations": [0.0, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0],
+  "seed": 20260714
+}
