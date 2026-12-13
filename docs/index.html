@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certifying Learned Logging Policies (AAAI-27)</title>
+  <meta name="description" content="Certifying Learned Logging Policies: Finite-Sample Quadratic-Risk Guarantees for Bootstrapped RL Targets (AAAI-27 Main Technical Track) by Aditya Satish Patil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    header {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 44px;
+      text-align: center;
+    }
+    .venue-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      line-height: 1.18;
+      font-weight: 600;
+      margin: 0 auto 18px;
+      max-width: 820px;
+      color: #09090b;
+    }
+    .author {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin: 0 0 4px;
+    }
+    .author a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dotted #a1a1aa;
+    }
+    .author a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .affiliation {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin: 0 0 26px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: #a1a1aa; }
+    .btn-primary {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .btn-primary:hover { background: #1e293b; border-color: #1e293b; }
+
+    main { padding: 36px 0 64px; }
+    section { margin-bottom: 42px; }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: #09090b;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .tldr {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 36px;
+    }
+    .tldr-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .tldr p { margin: 0; font-size: 1.02rem; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 16px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .formula-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    .figure-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin: 18px 0 24px;
+    }
+    .figure-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    .figure-caption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .table-wrap h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    thead th {
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .highlight-row { background: var(--green-soft); font-weight: 600; }
+
+    .scope-box {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 0.94rem;
+    }
+    .scope-box strong { color: var(--amber); }
+
+    .bibtex-wrap {
+      position: relative;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      overflow-x: auto;
+    }
+    .bibtex-wrap pre {
+      margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="venue-pill">AAAI-27 Main Technical Track &bull; Montr&eacute;al, Canada</div>
+      <h1>Certifying Learned Logging Policies: Finite-Sample Quadratic-Risk Guarantees for Bootstrapped RL Targets</h1>
+      <p class="author">
+        <a href="https://github.com/AdiPatil800" target="_blank" rel="noopener">Aditya Satish Patil</a>
+      </p>
+      <p class="affiliation">Department of Mechanical Engineering, University of Minnesota &ndash; Twin Cities</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/AdiPatil800/certifying-learned-logging-policies" target="_blank" rel="noopener">
+          <span>Code &amp; Data (GitHub)</span>
+        </a>
+        <a class="btn" href="https://github.com/AdiPatil800/certifying-learned-logging-policies/blob/main/paper/supplement.pdf" target="_blank" rel="noopener">
+          <span>Technical Supplement (PDF)</span>
+        </a>
+        <a class="btn" href="#results">
+          <span>Results</span>
+        </a>
+        <a class="btn" href="#bibtex">
+          <span>BibTeX</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tldr">
+      <div class="tldr-label">TL;DR</div>
+      <p>
+        A logging policy learned from finite data can quietly increase importance-sampling variance by undersampling rare, high-return actions. We introduce a <strong>post-training paired audit</strong> that deploys a frozen learned logger only when fresh audit data certify lower quadratic risk, and otherwise retains the target policy as an <strong>exact on-policy fallback</strong>.
+      </p>
+    </div>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p>
+        Learned behavior, or logging, policies can reduce the variance of importance-sampling estimators, but finite-data fitting may instead make a policy worse by undersampling rare, high-impact actions. We study the post-training decision of whether to deploy a learned logger or retain the target policy. Given a frozen candidate family and fresh audit trajectories, a paired change-of-measure statistic estimates each candidate's quadratic-risk difference from an on-policy fallback. Simultaneous empirical-Bernstein bounds deploy a candidate only when its upper confidence bound is negative. Otherwise, the procedure falls back. This yields a finite-sample guarantee for selection among scalar or vector estimators with a common mean. We also prove that distribution-free verification of full-trajectory returns can require $\Omega(2^H)$ episodes, while frozen $K$-step bootstrapped targets yield bounds that depend on $K$ without assuming bootstrap accuracy. In learned DOpt, 19/100 low-data proposals are harmful, yet the audit makes no harmful selection. On stochastic CartPole, the selector certifies $K=5$ value and policy-gradient risk reductions in all 20 seeds at 50,000 audits. Unmodified public BPO proposals fall back in every seed. The certificate concerns estimator risk, not policy return or execution safety.
+      </p>
+    </section>
+
+    <section id="workflow">
+      <h2>Train &rarr; Freeze &rarr; Audit &rarr; Deploy / Fallback</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 155" width="100%" height="auto" role="img" aria-label="Train, Freeze, Audit, and Deploy or Fallback pipeline">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+            </marker>
+          </defs>
+          <rect x="8" y="28" width="155" height="96" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="85" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. Train</text>
+          <text x="85" y="78" text-anchor="middle" font-size="11" fill="#475569">Fit candidate loggers,</text>
+          <text x="85" y="94" text-anchor="middle" font-size="11" fill="#475569">bootstraps &amp; baselines</text>
+          <text x="85" y="110" text-anchor="middle" font-size="11" fill="#475569">on training data only</text>
+
+          <line x1="163" y1="76" x2="195" y2="76" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)" />
+
+          <rect x="197" y="28" width="155" height="96" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+          <text x="274" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">2. Freeze</text>
+          <text x="274" y="78" text-anchor="middle" font-size="11" fill="#334155">Lock candidate family M,</text>
+          <text x="274" y="94" text-anchor="middle" font-size="11" fill="#334155">audit logger &eta;, bounds</text>
+          <text x="274" y="110" text-anchor="middle" font-size="11" fill="#334155">[a_m, b_m], and &delta;</text>
+
+          <line x1="352" y1="76" x2="384" y2="76" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)" />
+
+          <rect x="386" y="28" width="190" height="96" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="481" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. Fresh Paired Audit</text>
+          <text x="481" y="78" text-anchor="middle" font-size="11" fill="#475569">Evaluate paired D_&mu;(&tau;)</text>
+          <text x="481" y="94" text-anchor="middle" font-size="11" fill="#475569">on n fresh units; compute</text>
+          <text x="481" y="110" text-anchor="middle" font-size="11" fill="#475569">simultaneous UCB U_m</text>
+
+          <line x1="576" y1="54" x2="626" y2="42" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="576" y1="98" x2="626" y2="110" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow)" />
+
+          <rect x="628" y="10" width="222" height="58" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+          <text x="739" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Deploy &mu; (if min U_m &lt; 0)</text>
+          <text x="739" y="53" text-anchor="middle" font-size="11" fill="#166534">Certified lower quadratic risk</text>
+
+          <rect x="628" y="84" width="222" height="58" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" />
+          <text x="739" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Fallback to &pi; (U_0 = 0)</text>
+          <text x="739" y="127" text-anchor="middle" font-size="11" fill="#92400e">Abstain safely when uncertified</text>
+        </svg>
+      </div>
+
+      <div class="formula-box">
+        <p style="margin:0 0 8px;font-size:0.93rem;color:var(--muted);">
+          <strong>Paired Change-of-Measure Statistic (Eq. 1 &amp; Prop. 1):</strong> On each independent trajectory $\tau \sim P_\eta$,
+        </p>
+        $$D_\mu(\tau) = \frac{P_\mu(\tau)}{P_\eta(\tau)} Z_\mu(\tau)^2 - \frac{P_\pi(\tau)}{P_\eta(\tau)} Z_\pi(\tau)^2, \qquad \mathbb{E}_\eta[D_\mu] = \operatorname{Var}_\mu(Z_\mu) - \operatorname{Var}_\pi(Z_\pi).$$
+        <p style="margin:8px 0 0;font-size:0.9rem;color:var(--muted);">
+          Under a common mean $\mathbb{E}_\mu[Z_\mu] = \bar{z}$, the squared mean $\bar{z}^2$ cancels identically (and for any fixed reference $\theta$, $\mathbb{E}_\eta[D_\mu]$ also equals the exact equal-sample MSE difference). Evaluating both terms on the same trajectory retains positive covariance, dramatically tightening empirical-Bernstein and betting $e$-process bounds.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Finite-Sample Fallback (Theorem 1)</h3>
+          <p>
+            Simultaneous one-sided empirical-Bernstein bounds over a frozen family $\mathcal{M}$ paired with the exact target endpoint $U_0 = 0$ guarantee with probability $\ge 1-\delta$ that deploying $\mu_{\hat m}$ only when $U_{\hat m} < 0$ never worsens quadratic risk. Includes anytime betting $e$-processes and budget-aware deployment rules.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Horizon Lower Bound (Theorem 2)</h3>
+          <p>
+            Even when the auditor observes the fixed candidate $(\pi, \mu)$ before choosing an audit logger $\eta$, distribution-free verification of full-horizon return risk can require $\Omega(2^H \log \frac{1}{\alpha+\beta})$ episodes (and $(1-\alpha-\beta)2^{H-1}$ adaptively).
+          </p>
+        </div>
+        <div class="card">
+          <h3>Frozen $K$-Step Targets (Prop. 2)</h3>
+          <p>
+            Auditing frozen $K$-step bootstrapped targets $Y_\mu$ localizes deterministic likelihood-ratio bounds to $K$ steps. Crucially, $\mathbb{E}_\mu[Y_\mu]$ is logger-invariant even when the frozen bootstrap $v$ is inaccurate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>Key Experimental Results</h2>
+
+      <div class="figure-card">
+        <img src="assets/robust_bpo_results.png" alt="Figure 1: Learned DOpt finite-sample failure vs. certified selection, and Stochastic CartPole risk ratios across block lengths K=3,5,10" />
+        <div class="figure-caption">
+          <strong>Figure 1.</strong> (a) With scarce offline data in learned DOpt (2 transitions/cell), the average plug-in risk ratio looks favorable (0.892) while 19/100 individual fits are harmful (95th percentile 1.302); the certified selector makes zero harmful selections. (b) Selected risk ratios (including fallback seeds) on stochastic CartPole at 50,000 audits: value risk certifies across $K \in \{3, 5, 10\}$, while the $K=10$ gradient audit falls back (0/20).
+        </div>
+      </div>
+
+      <div class="tables-grid">
+        <div class="table-wrap">
+          <h3>Table 1: Stochastic CartPole Benchmark (50,000 Audits, $\delta=0.05$, 20 Independent Seeds)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Block Length $K$</th>
+                <th>Value Cert.</th>
+                <th>Value Held-Out</th>
+                <th>Value Direct</th>
+                <th>Gradient Cert.</th>
+                <th>Gradient Held-Out</th>
+                <th>Gradient Direct</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$K = 3$</td>
+                <td>18 / 20</td>
+                <td>0.995</td>
+                <td>0.995</td>
+                <td>20 / 20</td>
+                <td>0.889</td>
+                <td>0.891</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>$K = 5$ (Primary)</td>
+                <td>20 / 20</td>
+                <td>0.987</td>
+                <td>0.988</td>
+                <td>20 / 20</td>
+                <td>0.856</td>
+                <td>0.857</td>
+              </tr>
+              <tr>
+                <td>$K = 10$</td>
+                <td>20 / 20</td>
+                <td>0.956</td>
+                <td>0.957</td>
+                <td>0 / 20 (fallback)</td>
+                <td>1.000</td>
+                <td>1.004*</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:8px 0 0;font-size:0.84rem;color:var(--muted);">
+            *At $K=10$, the gradient selector falls back to $\pi$ in all 20 seeds (exact fallback risk ratio $1.000$; independent Monte Carlo direct evaluation estimates $1.004$).
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <h3>Table 2: DOpt Inference Comparison (400 Frozen Designs, Max 10,000 Audits)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Inference Method</th>
+                <th>Certification Rate (Across 4 Train Sizes)</th>
+                <th>Median Stopping Audits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Paired empirical Bernstein</td>
+                <td>46&ndash;100%</td>
+                <td>fixed 10k</td>
+              </tr>
+              <tr>
+                <td>Separate second-moment intervals</td>
+                <td>0%</td>
+                <td>fixed 10k</td>
+              </tr>
+              <tr>
+                <td>Paired Hoeffding</td>
+                <td>0%</td>
+                <td>fixed 10k</td>
+              </tr>
+              <tr>
+                <td>$1/t^2$ Alpha spending</td>
+                <td>0&ndash;14%</td>
+                <td>9.19&ndash;9.56k</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Predictable betting $e$-process</td>
+                <td>46&ndash;100%</td>
+                <td>0.83&ndash;0.99k (~10&times; faster)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-top:20px;">
+        <div class="card">
+          <h3>Public BPO Implementation</h3>
+          <p>
+            Unmodified public BPO proposals fall back in 5/5 seeds ($p=0.445$). Learning proposals for clipped one-step residual targets certifies 7/10 actors at 30k audits (risk ratio 0.991), whereas uncentered targets certify 0/10.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Gymnasium &amp; Continuous Actions</h3>
+          <p>
+            CliffWalking reaches 0.081 variance ratio; Blackjack (10/10) and Taxi (all seeds at 100k) certify cleanly; miscalibrated FrozenLake ($3.3\times 10^{28}$ ratio) falls back in every seed; continuous Gaussian density bands certify 99/100 at 500 audits (0.841).
+          </p>
+        </div>
+        <div class="card">
+          <h3>Downstream Value Regression</h3>
+          <p>
+            Feeding certified logged data into fixed-design value regression cuts exact prediction-noise variance to 0.715&ndash;0.719 of the on-policy baseline at 3,000 and 12,000 regression states.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="scope">
+      <h2>Scope &amp; Limitations</h2>
+      <div class="scope-box">
+        <strong>Important Scope Boundary:</strong> The finite-sample certificate controls the <em>quadratic risk (variance / equal-sample MSE) of a declared estimator under a declared data law</em> relative to an exact on-policy fallback. It requires a common estimator mean, known audit propensities, valid deterministic ranges, and training&ndash;audit independence. It does <strong>not</strong> certify bootstrap accuracy, expected policy return, or physical execution safety.
+      </div>
+    </section>
+
+    <section id="bibtex">
+      <h2>Citation</h2>
+      <div class="bibtex-wrap">
+        <button class="copy-btn" onclick="copyBibtex()" id="copyBtn">Copy BibTeX</button>
+        <pre id="bibtexCode">@inproceedings{patil2027certifying,
+  title     = {Certifying Learned Logging Policies: Finite-Sample Quadratic-Risk Guarantees for Bootstrapped RL Targets},
+  author    = {Patil, Aditya Satish},
+  booktitle = {Proceedings of the 41st AAAI Conference on Artificial Intelligence (AAAI-27)},
+  year      = {2027}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Aditya Satish Patil &bull; University of Minnesota &ndash; Twin Cities &bull;
+      <a href="https://github.com/AdiPatil800/certifying-learned-logging-policies" target="_blank" rel="noopener">GitHub Repository</a> &bull;
+      <a href="https://github.com/AdiPatil800/certifying-learned-logging-policies/blob/main/paper/supplement.pdf" target="_blank" rel="noopener">Technical Supplement</a>
+    </div>
+  </footer>
+
+  <script>
+    function copyBibtex() {
+      const code = document.getElementById('bibtexCode').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
