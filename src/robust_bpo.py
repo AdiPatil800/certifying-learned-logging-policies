@@ -17,7 +17,8 @@ construction; every ``direct_*_audit`` implements Proposition 1 and Theorem 1;
 ``anytime_betting_audit`` and ``budget_aware_variance_audit`` implement the
 optional-stopping and finite-deployment decisions;
 ``tabular_pdis_moments`` and ``stagewise_certified_behavior_from_pilot`` test
-Theorem 2; ``direct_block_variance_audit`` implements Proposition 3; and
+Theorem 2; ``direct_block_variance_audit`` implements main-paper Proposition 2
+(supplement Proposition 4); and
 ``rare_event_verification_instance`` is the executable construction for
 Theorem 3. Function docstrings identify estimator-specific identities.
 """

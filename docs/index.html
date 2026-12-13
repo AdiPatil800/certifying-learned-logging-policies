@@ -161,7 +161,7 @@
             gives $\mathbb{E}_\eta[D_\mu] = \operatorname{Var}_\mu(Z_\mu) - \operatorname{Var}_\pi(Z_\pi)$
             (Proposition 1), which also equals the equal-sample MSE difference relative to any fixed reference
             $\theta$ and generalizes to weighted trace-covariance risk for vector estimators such as policy
-            gradients. Pairing preserves the positive covariance between candidate and fallback terms,
+            gradients. Pairing preserves the covariance between candidate and fallback terms,
             substantially tightening empirical-Bernstein and anytime betting $e$-process upper bounds $U_m$.
             Assigning the target policy the exact endpoint $U_0 = 0$ deploys a learned logger only when
             $\min_m U_m < 0$, ensuring finite-sample no-harm control with probability at least $1-\delta$
@@ -261,7 +261,8 @@
             With two offline transitions per cell in learned DOpt, the average plug-in risk ratio is 0.892, yet
             19/100 individual fits are harmful (95th percentile 1.302). The certified selector makes no harmful
             selection across all 400 frozen designs. Pairing is essential, and the predictable betting $e$-process
-            achieves the same 46&ndash;100% certification rate while stopping roughly 10&times; earlier.
+            achieves the same 46&ndash;100% certification rate with roughly 10&times; smaller median stopping times
+            among successful certifications.
           </p>
           <div class="table-container">
             <table class="table is-striped is-hoverable is-fullwidth">
@@ -306,8 +307,8 @@
         <h3 class="title is-4">Additional Benchmarks and Downstream Use</h3>
         <div class="content has-text-justified">
           <ul>
-            <li><strong>Public BPO Implementation:</strong> Unmodified public BPO proposals fall back in 5/5 seeds ($p=0.445$). Residual one-step proposals around 10 independently trained actors certify 7/10 clipped targets at 30,000 audits (selected risk ratio 0.991 over 20,000 held-out states/actor), while uncentered targets certify 0/10.</li>
-            <li><strong>Public Gymnasium Tasks &amp; Continuous Actions:</strong> CliffWalking achieves empirical variance ratio 0.081; Blackjack certifies 10/10 at 30k audits (direct ratio 0.982); Taxi certifies all replicates at 100k (0.961); catastrophically miscalibrated FrozenLake ($3.3\times10^{28}$ ratio) falls back in every seed; continuous-action Gaussian density bands certify 99/100 at 500 audits (0.841).</li>
+            <li><strong>Public BPO Implementation:</strong> Unmodified public BPO proposals have held-out variance ratios 0.973&ndash;1.057 ($p=0.445$ against 1) and fall back in 5/5 seeds. Residual one-step proposals around 10 independently trained actors certify 7/10 clipped targets at 30,000 audits (selected variance ratio 0.991 over 20,000 held-out states/actor), while unclipped targets (bound 20.6) certify 0/10.</li>
+            <li><strong>Public Gymnasium Tasks &amp; Continuous Actions:</strong> CliffWalking achieves empirical variance ratio 0.081; Blackjack certifies 10/10 at 30k audits (held-out variance ratio 0.987) and 100k audits (held-out 0.985, direct-deployment variance ratio 0.982); Taxi certifies all replicates at 100k (second-moment ratio 0.961); catastrophically miscalibrated FrozenLake ($3.3\times10^{28}$ second-moment ratio) falls back in every seed; continuous-action Gaussian density bands certify 99/100 at 500 audits (selected variance ratio 0.841).</li>
             <li><strong>Downstream Value Regression:</strong> Feeding certified logged data into fixed-design value regression reduces exact prediction-noise variance to 0.715&ndash;0.719 of the on-policy baseline.</li>
           </ul>
           <p>
@@ -350,12 +351,10 @@
       <div class="column is-8">
         <div class="content">
           <p>
-            This website is licensed under a <a rel="license"
-                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-          <p>
-            Website template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+            Website layout adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>
+            (<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+            Code in the companion repository is released under the MIT License; the published paper is
+            governed by the AAAI-27 copyright agreement.
           </p>
         </div>
       </div>

@@ -1,15 +1,15 @@
-# Build and verification
+# Build and Verification Guide
 
-Create and activate the principal environment:
+## 1. Principal Python Environment
+
+Create and activate the principal environment for all NumPy/Gymnasium experiments, unit tests, and figure generation:
 
 ```bash
 conda env create -f environment.yml
 conda activate robust-bpo-audit
 ```
 
-The official BPO runs use an isolated Python 3.10 environment. Recreate the
-ignored upstream checkout and runtime when those long experiments must be
-rerun:
+The official BPO runs use an isolated Python 3.10 environment pinned to the upstream commit. Recreate the upstream checkout and runtime if you want to rerun those long experiments (note that upstream `requirements.txt` leaves some transitive dependency versions unpinned; see `paper/supplement.pdf` §8.11 for the exact versions recorded during our runs):
 
 ```bash
 git clone https://github.com/sacktock/BPO.git third_party/BPO
@@ -18,11 +18,33 @@ python3.10 -m venv .venv-bpo
 .venv-bpo/bin/pip install -r third_party/BPO/requirements.txt
 ```
 
+## 2. Unit Tests and Figure Generation
+
 From the repository root:
 
 ```bash
 PYTHONPATH=. python3 -m unittest discover -s tests -v
 PYTHONPATH=. python3 scripts/build_robust_bpo_figures.py
+```
+
+`scripts/build_robust_bpo_figures.py` regenerates `figures/robust_bpo_results.pdf` directly from the saved JSON files in `results/`. Because it uses Matplotlib's `text.usetex=True` with Times fonts (`newtxtext` and `newtxmath`), a working `pdflatex` installation with `newtx` is required.
+
+## 3. Rebuilding the Technical Supplement
+
+```bash
+cd paper
+pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
+pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
+cd ..
+```
+
+This builds `paper/supplement.pdf` directly from `paper/supplement.tex`.
+
+## 4. Reproducing Saved Experiment Results
+
+All saved experiment outputs are committed under `results/`; rerun individual scripts only if modifying experiment code:
+
+```bash
 PYTHONPATH=. python3 experiments/run_logged.py \
   --config configs/robust_bpo_dopt_audit.json \
   --output results/robust_bpo_dopt_audit.json \
@@ -69,29 +91,4 @@ PYTHONPATH=. .venv-bpo/bin/python experiments/run_logged.py \
   --config configs/robust_bpo_cartpole_shift.json \
   --output results/robust_bpo_cartpole_shift.json --seed 20260715 -- \
   .venv-bpo/bin/python scripts/run_robust_bpo_cartpole_shift.py
-cd paper
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../output/pdf main.tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../output/pdf checklist.tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=../output/pdf supplement.tex
-cd ..
-pdftoppm -png -r 150 output/pdf/main.pdf tmp/pdfs/main
-pdftoppm -png -r 150 output/pdf/checklist.pdf tmp/pdfs/checklist
-pdftoppm -png -r 150 output/pdf/supplement.pdf tmp/pdfs/supplement
-pdffonts output/pdf/main.pdf
-python3 scripts/build_anonymous_code_appendix.py
 ```
-
-`main.tex` uses the unmodified `aaai2027.sty` and `aaai2027.bst` from the
-official AAAI-27 author kit. The final font audit must show embedded fonts and
-no Type 3 fonts. The main paper must remain within seven technical pages and
-nine total pages; the checklist and technical supplement are separate PDFs.
-
-The long public runs are already stored under `results/`; rerun them only when
-changing experiment code. The figure build and test suite are the normal
-manuscript rebuild path.
-
-The appendix builder packages the current working tree, not Git history. It
-includes the authoritative code, configurations, results, tests, manuscript
-sources, and build instructions while excluding `.git/`, virtual environments,
-local caches, archived candidates, and generated build debris. Upload
-`output/anonymous_code_appendix.zip`; never zip the repository root directly.

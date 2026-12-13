@@ -29,12 +29,16 @@ Let $\pi$ be a target policy, $\eta$ a known audit logger, and
 $\cM=\{\mu_0=\pi,\ldots,\mu_{M-1}\}$ a predeclared family. Candidate policies,
 the target, bootstrap functions, interpolation grid, tie rule, deterministic
 bounds, and confidence level are frozen before observing the audit sample. For
-every trajectory prefix with positive target probability, every candidate and
-the audit logger have positive probability. Audit units are independent
-episodes or blocks drawn from independent episodes.
+every trajectory prefix with positive target probability, every candidate has
+positive probability; moreover, the audit logger $\eta$ has positive density
+wherever $\pi$ or any candidate $\mu_m$ has positive density (matching main
+Assumption~1). Audit units are independent episodes or blocks drawn from
+independent episodes.
 
-For a candidate $\mu$, let $Z_\mu$ be an integrable IS estimator satisfying
-$\E_\mu Z_\mu=v$, where $v$ is common to all candidates. Define
+For a candidate $\mu$, let $Z_\mu$ be a square-integrable IS estimator
+($\E_\mu[Z_\mu^2]<\infty$) satisfying $\E_\mu Z_\mu=\bar z$, where $\bar z$ is
+common to all candidates (reserving $v$ for the terminal bootstrap function in
+Section~5). Define
 \[
 D_\mu(\tau)=\frac{P_\mu(\tau)}{P_\eta(\tau)}Z_\mu(\tau)^2-
 \frac{P_\pi(\tau)}{P_\eta(\tau)}Z_\pi(\tau)^2.
@@ -44,13 +48,13 @@ D_\mu(\tau)=\frac{P_\mu(\tau)}{P_\eta(\tau)}Z_\mu(\tau)^2-
 $\E_\eta D_\mu=\Var_\mu(Z_\mu)-\Var_\pi(Z_\pi)$.
 \end{proposition}
 \begin{proof}
-Support permits change of measure:
+Support and finite second moments permit change of measure:
 \[
 \E_\eta\frac{P_\mu}{P_\eta}Z_\mu^2=\E_\mu Z_\mu^2,
 \qquad
 \E_\eta\frac{P_\pi}{P_\eta}Z_\pi^2=\E_\pi Z_\pi^2.
 \]
-Subtracting and using the common mean cancels $v^2$.
+Subtracting and using the common mean cancels $\bar z^2$.
 \end{proof}
 
 \begin{proposition}[Common-mean quadratic risk]
@@ -146,9 +150,9 @@ discarding the audit. The operational comparison is
 \[
 \frac{\Var_\mu Z_\mu}{N}<\frac{\Var_\pi Z_\pi}{A+N}.
 \]
-Equivalently, $(A+N)\Var_\mu-N\Var_\pi<0$. For common mean $v$, this is
+Equivalently, $(A+N)\Var_\mu-N\Var_\pi<0$. For common mean $\bar z$, this is
 \[
-(A+N)\E_\mu Z_\mu^2-N\E_\pi Z_\pi^2-Av^2<0.
+(A+N)\E_\mu Z_\mu^2-N\E_\pi Z_\pi^2-A\bar z^2<0.
 \]
 For candidate $m$, define on audit row $i$
 \[
@@ -172,15 +176,15 @@ U_m^T=\min\!\left\{t_m^+,\bar T_m+
 \frac{7(t_m^+-t_m^-)x_T}{3(A-1)}\right\}.
 \]
 Use the remaining $\delta/2$ to form an empirical-Bernstein interval
-$I_v=[L_v,U_v]$ for $v$ from bounded common-mean samples, with
-$x_v=\log(8/\delta)$, which allocates $\delta/4$ to each tail. Define the exact lower endpoint
+$I_{\bar z}=[L_{\bar z},U_{\bar z}]$ for $\bar z$ from bounded common-mean samples, with
+$x_{\bar z}=\log(8/\delta)$, which allocates $\delta/4$ to each tail. Define the exact lower endpoint
 \[
-q(I_v)=\min_{z\in I_v}z^2=
+q(I_{\bar z})=\min_{z\in I_{\bar z}}z^2=
 \begin{cases}
-0,&L_v\le0\le U_v,\\
-\min\{L_v^2,U_v^2\},&\text{otherwise},
+0,&L_{\bar z}\le0\le U_{\bar z},\\
+\min\{L_{\bar z}^2,U_{\bar z}^2\},&\text{otherwise},
 \end{cases}
-\qquad B_m=U_m^T-Aq(I_v).
+\qquad B_m=U_m^T-Aq(I_{\bar z}).
 \]
 
 \begin{proposition}[Budget-aware no-harm deployment]\label{prop:budget}
@@ -189,22 +193,26 @@ $1-\delta$, simultaneously for every $m$,
 \[
 (A+N)\Var_{\mu_m}(Z_{\mu_m})-N\Var_\pi(Z_\pi)\le B_m.
 \]
-Therefore, selecting the smallest $B_m$ only when it is negative certifies
+Therefore, on this coverage event, $B_m<0$ suffices to imply the fixed-plan
+batch-variance improvement
 \[
 \frac{\Var_{\mu_m}(Z_{\mu_m})}{N}
 <\frac{\Var_\pi(Z_\pi)}{A+N};
 \]
-otherwise retaining the $A$ audits and deploying $\pi$ is the exact fallback.
-The guarantee covers the data-dependent minimizer.
+otherwise abstaining retains the target policy $\pi$. The simultaneous coverage
+event protects the data-dependent minimizer over $\cM$ (note that reusing the
+same audit sample after a data-dependent abstention is an operational fallback
+and does not by itself establish a conditional MSE formula given abstention).
 \end{proposition}
 \begin{proof}
 Empirical Bernstein and a union bound give $\E T_m^{A,N}\le U_m^T$ for all
 $m$ with failure probability at most $\delta/2$. The common-mean interval
-covers $v$ with failure probability at most $\delta/2$, and on that event
-$v^2\ge q(I_v)$. Subtracting $Av^2$ and intersecting the two events yields the
-simultaneous bound. A negative endpoint is algebraically equivalent to the
-displayed batch-variance comparison; preselection coverage handles the
-minimizer.
+covers $\bar z$ with failure probability at most $\delta/2$, and on that event
+$\bar z^2\ge q(I_{\bar z})$. Subtracting $A\bar z^2$ and intersecting the two
+events yields the simultaneous bound. At the population level,
+$(A+N)\Var_{\mu_m}(Z_{\mu_m})-N\Var_\pi(Z_\pi)<0$ is algebraically equivalent
+to the displayed fixed-plan comparison, so $B_m<0$ is sufficient on the
+coverage event; preselection coverage handles the minimizer.
 \end{proof}
 This is implemented by \texttt{budget\_aware\_variance\_audit}; unlike a
 descriptive break-even calculation, it never uses post-selection truth. The
@@ -326,7 +334,8 @@ Y_\mu={}&\sum_{t=0}^{K-1}\gamma^t
 \end{align*}
 
 \begin{proposition}[Arbitrary-bootstrap invariance]
-For every covering logger,
+If candidate and target blocks share the same initial-state distribution and
+$\mu$ covers $\pi$ on the block, then
 \[
 \E_\mu Y_\mu=\E_\pi\left[\sum_{t=0}^{K-1}\gamma^tR_t+\gamma^Kv(S_K)\right].
 \]
@@ -474,10 +483,11 @@ audit validates or rejects it as a whole.
 
 \section{Experiment details}
 \subsection{Controlled local gate}
-The JSON configuration declares three two-action moment regimes, seven sample
-sizes, 500 replicates per cell, $\delta=0.05$, and a 501-point interpolation
-grid. This gives 10,500 trials. The rare-large-moment regime is designed so a
-rare action carries the dominant true second moment. At five samples per
+The JSON configuration declares three two-action moment regimes (target policy
+$(0.5,0.5)$), seven sample sizes, 500 replicates per cell, $\delta=0.05$, and a
+201-point interpolation grid. This gives 10,500 trials. In the
+rare-large-moment regime, the two actions have outcome probabilities 0.02 and
+0.80 so one action carries the dominant true second moment. At five samples per
 action, the plug-in mean ratio is 11.671 and its worse-than-on-policy rate is
 0.914. The certified method falls back with ratio 1.0. At 100 samples, the
 certified ratio is 0.772 and every replicate is strict. No harmful certified
@@ -539,7 +549,7 @@ empirical-minimum comparator is reported where the stored audit contains both
 its selected index and candidate-level truth. In the hard DOpt cell, it trades
 away fallback for 3/100 harmful choices at 500 audits.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering\small
 \caption{Unified accounting at the stated audit size. Ratios are for the
 certified selector including exact fallback. Eval. is exact (E), held-out
@@ -560,7 +570,7 @@ CartPole polynomial & 100k & 0/5 & 0/5 & 0/5 & .974 & H\\
 CartPole MLP & 100k & 0/5 & 0/5 & 0/5 & .984 & H\\
 Official BPO checkpoint & 10k & 4/5 & 0/5 & 5/5 & 1.000 & H\\
 Gaussian continuous action & 500 & 0/100 & 0/100 & 1/100 & .841 & Q\\
-Stochastic CartPole $K=5$ & 50k & 0/20 & 0/20 & 0/20 & .987 & H\\
+Stochastic CartPole $K=5$ & 50k & 4/20 & 0/20 & 0/20 & .987 & H\\
 Official actors, clipped & 30k & -- & 0/10 & 3/10 & .991 & H\\
 \bottomrule
 \end{tabular}
@@ -633,7 +643,8 @@ $[-1.5,1.5]$ before audit. We then apply the analytically normalized ratio band
 above with $c=3$ and freeze interpolations
 $0,.05,.1,.2,.4,.6,.8,1$. Independent target-policy action/outcome pairs form
 the audit. Adaptive quadrature, split at both clipping thresholds with declared
-absolute tolerance $10^{-11}$, evaluates variance only after selection.
+absolute tolerance $10^{-11}$, is computed for evaluation only (unused by
+design or selection).
 
 At 100, 300, 500, and 1,000 audits, strict rates are 0.00, 0.20, 0.99, and
 1.00; mean selected variance ratios are 1.000, 0.981, 0.841, and 0.769. The
@@ -653,10 +664,11 @@ action-conditional moment models. The frozen surrogate is the discounted
 $K$-step reward plus the learned terminal bootstrap, bounded by 0.4; no target
 or residual is clipped. Candidate ratios are banded with $c=1.1$ and the grid
 is $0,.05,.1,.2,.4,.6,.8,1$. Fresh independent blocks form audits of size
-5,000, 20,000, and 50,000. Another 50,000 target blocks evaluate every
-candidate after selection, and 20,000 direct candidate blocks check deployment.
+5,000, 20,000, and 50,000. Another 50,000 target blocks are used for evaluation
+only (unused by design or selection), and 20,000 direct candidate blocks check
+deployment.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering\small
 \caption{Complete declaration for the primary stochastic CartPole benchmark.
 Here $s=(x,\dot x,\theta,\dot\theta)$ and
@@ -698,13 +710,29 @@ successive disjoint draws from that cell's generator.\\
 \label{tab:flagship-specification}
 \end{table}
 
-The scalar estimator is ordinary block IS. The vector estimator is the
-three-dimensional REINFORCE score, averaged over the block and multiplied by
-the same surrogate; a separate learned proposal targets its squared Euclidean
-norm. Table~\ref{tab:sequential} reports unconditional risk including exact
+The scalar estimator uses whole-block importance weighting on the unweighted
+frozen block return (a valid special case of main Propositions~1 and~2,
+distinct from the per-decision prefix weights in Eq.~(2)). The vector estimator
+uses whole-block IS weighting on the three-dimensional local log-odds
+policy-gradient score at $u=0$ for
+$p_u(s)=\sigma(\operatorname{logit}p(s)+u^\top f(s))$, where
+$f(s)=[1,\tanh(\theta/0.16),\tanh(\dot\theta/1.5)]^\top$, giving
+$(a-p(s))f(s)/K$ averaged over the $K$ stages and multiplied by the same
+unweighted frozen surrogate; a separate learned proposal targets its squared
+Euclidean norm. With surrogate bound
+$B_K=0.6\sum_{t=0}^{K-1}\gamma^t/K+\gamma^K(0.4)$, one-step candidate-to-target
+band $[\ell_\lambda,u_\lambda]=[1-\lambda+\lambda/c^2,\,1-\lambda+\lambda c^2]$
+($c=1.1$), and path band $[L_\lambda,U_\lambda]=[\ell_\lambda^K,u_\lambda^K]$,
+each candidate's deterministic paired range is
+$[\min(0,U_\lambda^{-1}-1)B_K^2,\,\max(0,L_\lambda^{-1}-1)B_K^2]$ for the
+scalar estimator and $3\times$ these endpoints for the vector estimator (since
+$\|f(s)\|_2^2\le 3$ and $|a-p(s)|\le 1$). At $K=5$, 4/20 full banded raw scalar
+proposals exceed 1.0 on held-out evaluation (seeds 3, 10, 16, 18), while all
+20/20 selected mixtures are below 1.0 (Table~\ref{tab:safety}).
+Table~\ref{tab:sequential} reports unconditional risk including exact
 fallback. Every 20/20 rate has 95\% Clopper--Pearson interval $[.832,1]$.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering\small
 \caption{Stochastic sequential function approximation at 50,000 audits.
 Cells show strict seeds and held-out/direct risk ratios.}
@@ -726,10 +754,11 @@ scalar blocks and 0.30 million gradient blocks. These use held-out ratios and
 are not certificates. Applying Proposition~\ref{prop:budget} to the scalar
 audit gives 0/20 economic certifications at declared deployment budgets
 0.3, 1, 4, and 10 million. Thus the scalar variance improvement is repeatable
-but does not recover audit opportunity cost under the current finite-sample
-bounds, even at the largest declared budget. The gradient number is more
-operationally favorable descriptively; a vector budget certificate follows by
-the trace-risk extension stated after Proposition~\ref{prop:budget}.
+but lacks sufficient finite-sample evidence to certify audit cost recovery
+under the current bounds, even at the largest declared budget. The gradient
+number is more operationally favorable descriptively; a vector budget
+certificate follows by the trace-risk extension stated after
+Proposition~\ref{prop:budget}.
 
 At $K=5$, cap values 1.05, 1.10, and 1.25 certify 100\%, 100\%, and 10\%;
 candidate family sizes 2, 4, and 8 certify 0\%, 100\%, and 100\%. Training
@@ -770,7 +799,8 @@ $[.348,.933]$, and the unconditional variance ratio is 0.9907. The mean clip
 rate is 0.0003375, mean absolute common bias relative to the original
 unclipped target is $3.10\times10^{-5}$, and the equal-sample MSE ratio relative
 to that original target is also 0.9907. Re-auditing the unmodified target with
-its valid residual bound 20.8 certifies 0/10 at both sizes. Thus clipping is
+its valid residual bound $1+\gamma\cdot 20=20.6$ ($\gamma=0.98$) certifies
+0/10 at both sizes. Thus clipping is
 applied symmetrically and its bias and power consequences are separately
 reported.
 

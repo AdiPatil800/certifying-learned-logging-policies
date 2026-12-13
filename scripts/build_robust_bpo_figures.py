@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import tempfile
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -31,34 +34,53 @@ def style_axes(ax):
     ax.spines["right"].set_visible(False)
     for side in ("left", "bottom"):
         ax.spines[side].set_color(AXIS)
-        ax.spines[side].set_linewidth(0.7)
-    ax.tick_params(colors=INK2, labelsize=7.5, width=0.7, length=2.5)
-    ax.yaxis.grid(True, color=GRID, linewidth=0.6)
+        ax.spines[side].set_linewidth(0.8)
+    ax.tick_params(colors=INK2, labelsize=9.5, width=0.8, length=3.0)
+    ax.yaxis.grid(True, color=GRID, linewidth=0.75)
     ax.set_axisbelow(True)
 
 
 def harmful_wash(ax, top):
     ax.axhspan(1.0, top, facecolor=CRITICAL, alpha=0.055, zorder=0)
-    ax.axhline(1.0, color=INK2, lw=0.8, ls=(0, (4, 2.5)), zorder=1)
+    ax.axhline(1.0, color=INK2, lw=0.9, ls=(0, (4, 2.5)), zorder=1)
+
+
+def _ensure_tex_type1cm_compat():
+    """Allow usetex with Times fonts on minimal TeX distributions lacking type1cm.sty."""
+    res = subprocess.run(
+        ["kpsewhich", "type1cm.sty"], capture_output=True, text=True, check=False
+    )
+    if res.returncode == 0 and res.stdout.strip():
+        return None
+    tmpdir = tempfile.TemporaryDirectory(prefix="matplotlib_type1cm_")
+    (Path(tmpdir.name) / "type1cm.sty").write_text(
+        "\\ProvidesPackage{type1cm}[2026/01/01 Compatibility shim for Times usetex]\n"
+    )
+    existing = os.environ.get("TEXINPUTS", "")
+    os.environ["TEXINPUTS"] = f"{tmpdir.name}:{existing}" if existing else f"{tmpdir.name}:"
+    return tmpdir
 
 
 def main():
+    _tex_tmpdir = _ensure_tex_type1cm_compat()
     dopt = load("results/robust_bpo_dopt_audit.json")["summary"]
     sequential = load("results/robust_bpo_stochastic_cartpole_blocks.json")["summary"]
 
     plt.rcParams.update(
         {
-            "font.size": 8.5,
-            "axes.labelsize": 8.5,
-            "axes.titlesize": 9,
-            "legend.fontsize": 7.2,
+            "font.size": 9.5,
+            "axes.labelsize": 10.0,
+            "axes.titlesize": 10.5,
+            "legend.fontsize": 9.3,
             "font.family": "serif",
+            "font.serif": ["Times", "Times New Roman", "Nimbus Roman"],
             "text.usetex": True,
+            "text.latex.preamble": r"\usepackage{newtxtext}\usepackage{newtxmath}",
             "text.color": INK,
             "axes.labelcolor": INK,
         }
     )
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.55))
+    fig, axes = plt.subplots(1, 2, figsize=(6.90, 2.75))
 
     # ---------------------------------------------------------------- (a)
     ax = axes[0]
@@ -74,7 +96,7 @@ def main():
     certified = np.asarray([row["selected_mean_variance_ratio"] for row in rows])
     certified_iv = np.asarray([row["selected_mean_ratio_95_t_interval"] for row in rows])
 
-    harmful_wash(ax, 1.45)
+    harmful_wash(ax, 1.47)
     ax.plot(
         n,
         tail,
@@ -124,39 +146,49 @@ def main():
     ax.annotate(
         "19/100 fits harmful",
         xy=(n[0], tail[0]),
-        xytext=(n[0] * 2.6, 1.34),
-        fontsize=7.0,
+        xytext=(n[0] * 2.5, 1.33),
+        fontsize=9.3,
         color=INK2,
-        arrowprops=dict(arrowstyle="-", lw=0.6, color=MUTED, shrinkB=2),
+        bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.2),
+        arrowprops=dict(arrowstyle="-", lw=0.75, color=MUTED, shrinkB=2),
         va="center",
     )
     ax.text(
-        96,
-        1.415,
+        98,
+        1.43,
         "harmful",
-        fontsize=6.8,
+        fontsize=9.3,
         color=CRITICAL,
+        bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0),
         ha="right",
         va="top",
-        alpha=0.85,
     )
-    ax.text(2.05, 1.02, "on-policy", fontsize=6.8, color=INK2, ha="left", va="bottom")
+    ax.text(
+        18.0,
+        1.03,
+        "on-policy",
+        fontsize=9.3,
+        color=INK2,
+        bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0),
+        ha="center",
+        va="bottom",
+    )
     ax.set_xscale("log")
     ax.set_xticks(n)
     ax.set_xticklabels([str(v) for v in n])
     ax.minorticks_off()
     ax.set_xlabel("offline transitions per cell")
     ax.set_ylabel(r"variance ratio vs.\ on-policy")
-    ax.set_ylim(0.33, 1.45)
+    ax.set_ylim(0.25, 1.47)
     ax.set_yticks([0.4, 0.6, 0.8, 1.0, 1.2, 1.4])
     ax.set_title(r"\textbf{(a)}\ Learned DOpt, 10{,}000 audits", loc="left", pad=7)
     ax.legend(
         frameon=False,
         loc="lower left",
         bbox_to_anchor=(-0.01, -0.02),
-        handlelength=1.7,
+        handlelength=1.5,
         borderaxespad=0.0,
-        labelspacing=0.28,
+        labelspacing=0.22,
     )
 
     # ---------------------------------------------------------------- (b)
@@ -170,7 +202,7 @@ def main():
     value = np.asarray([row["scalar_unconditional_ratio"]["mean"] for row in rows])
     grad = np.asarray([row["gradient_unconditional_ratio"]["mean"] for row in rows])
 
-    harmful_wash(ax, 1.035)
+    harmful_wash(ax, 1.045)
     ax.plot(
         lengths,
         value,
@@ -217,17 +249,27 @@ def main():
     ax.annotate(
         "falls back (0/20)",
         xy=(lengths[-1], grad[-1]),
-        xytext=(7.35, 1.017),
-        fontsize=7.0,
+        xytext=(5.75, 1.022),
+        fontsize=9.3,
         color=INK2,
-        arrowprops=dict(arrowstyle="-", lw=0.6, color=MUTED, shrinkB=3),
+        bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.2),
+        arrowprops=dict(arrowstyle="-", lw=0.75, color=MUTED, shrinkB=3),
         va="center",
     )
-    ax.text(3.05, 1.005, "on-policy", fontsize=6.8, color=INK2, ha="left", va="bottom")
+    ax.text(
+        3.05,
+        1.008,
+        "on-policy",
+        fontsize=9.3,
+        color=INK2,
+        bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0),
+        ha="left",
+        va="bottom",
+    )
     ax.set_xticks(lengths)
     ax.set_xlabel("block length $K$")
     ax.set_ylabel(r"risk ratio incl.\ fallback")
-    ax.set_ylim(0.808, 1.035)
+    ax.set_ylim(0.795, 1.045)
     ax.set_yticks([0.85, 0.90, 0.95, 1.00])
     ax.set_title(
         r"\textbf{(b)}\ Stochastic CartPole, 50{,}000 audits", loc="left", pad=7
@@ -236,15 +278,15 @@ def main():
         frameon=False,
         loc="lower right",
         bbox_to_anchor=(1.0, -0.02),
-        handlelength=1.7,
+        handlelength=1.5,
         borderaxespad=0.0,
-        labelspacing=0.28,
+        labelspacing=0.22,
     )
 
-    fig.tight_layout(w_pad=2.2)
+    fig.tight_layout(w_pad=1.8)
     output = ROOT / "figures" / "robust_bpo_results.pdf"
     output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output, bbox_inches="tight")
+    fig.savefig(output, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)
     print(output)
 
