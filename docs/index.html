@@ -98,8 +98,17 @@
   <div class="container is-max-desktop">
     <div class="hero-body">
       <img src="./static/images/robust_bpo_results.png"
-           alt="Learned DOpt finite-sample failure versus certified selection, and Stochastic CartPole risk ratios across block lengths K=3, 5, 10."
+           alt="Learned DOpt finite-sample failure versus certified selection, and Stochastic CartPole held-out risk ratios across block lengths K=3, 5, 10."
            style="width: 100%; height: auto;">
+      <p class="is-size-6 has-text-justified" style="margin-top: 0.75rem; color: #4a4a4a;">
+        <strong>Figure 1.</strong>
+        <strong>(a)</strong> Learned DOpt (10,000 audits): squares and circles show plug-in and certified-selection
+        means with 95% $t$ intervals over 100 fits per training size (offset for clarity; some intervals fit inside
+        the markers), and triangles show the plug-in 95th percentile (19 of 100 fits are harmful at 2 transitions/cell).
+        <strong>(b)</strong> Stochastic CartPole (50,000 audits): held-out risk ratios include all 20 seeds; at
+        $K=5$ both value ($0.987$) and gradient ($0.856$) certify in 20/20 seeds, while at $K=10$ the gradient audit
+        retains the target policy in every seed.
+      </p>
       <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
         Fresh audit data certify whether a finite-data learned logging policy lowers estimator quadratic risk, while an exact on-policy fallback prevents deployment when evidence is insufficient.
       </h2>

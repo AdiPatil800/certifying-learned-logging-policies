@@ -13,4 +13,5 @@ dependencies:
   - jax=0.4.30
   - optax>=0.1.9
   - ruamel.yaml<0.18
+  - reportlab
   - pytest

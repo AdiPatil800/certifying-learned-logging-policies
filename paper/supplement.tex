@@ -716,8 +716,8 @@ distinct from the per-decision prefix weights in Eq.~(2)). The vector estimator
 uses whole-block IS weighting on the three-dimensional local log-odds
 policy-gradient score at $u=0$ for
 $p_u(s)=\sigma(\operatorname{logit}p(s)+u^\top f(s))$, where
-$f(s)=[1,\tanh(\theta/0.16),\tanh(\dot\theta/1.5)]^\top$, giving
-$(a-p(s))f(s)/K$ averaged over the $K$ stages and multiplied by the same
+$f(s)=[1,\tanh(\theta/0.16),\tanh(\dot\theta/1.5)]^\top$, giving the block-averaged
+score $K^{-1}\sum_{t=0}^{K-1}(A_t-p(S_t))f(S_t)$ multiplied by the same
 unweighted frozen surrogate; a separate learned proposal targets its squared
 Euclidean norm. With surrogate bound
 $B_K=0.6\sum_{t=0}^{K-1}\gamma^t/K+\gamma^K(0.4)$, one-step candidate-to-target

@@ -27,7 +27,7 @@ PYTHONPATH=. python3 -m unittest discover -s tests -v
 PYTHONPATH=. python3 scripts/build_robust_bpo_figures.py
 ```
 
-`scripts/build_robust_bpo_figures.py` regenerates `figures/robust_bpo_results.pdf` directly from the saved JSON files in `results/`. Because it uses Matplotlib's `text.usetex=True` with Times fonts (`newtxtext` and `newtxmath`), a working `pdflatex` installation with `newtx` is required.
+`scripts/build_robust_bpo_figures.py` regenerates `figures/robust_bpo_results.pdf` directly from the saved JSON files in `results/` (cross-checking every plotted summary against the raw records). It uses ReportLab together with the URW Helvetica Type 1 fonts (`uhvr8a`, `uhvb8a`, `uhvro8a`) from TeX Live via `kpsewhich`.
 
 ## 3. Rebuilding the Technical Supplement
 
