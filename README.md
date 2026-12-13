@@ -5,6 +5,7 @@
 **Contact:** `patil255@umn.edu`
 
 - **Project Website:** https://adipatil800.github.io/certifying-learned-logging-policies/
+- **Paper (Author Copy, AAAI-27):** https://adipatil800.github.io/certifying-learned-logging-policies/static/pdfs/Patil_AAAI27.pdf
 - **Technical Supplement (full proofs, range derivations, and experiment protocols):** [`paper/supplement.pdf`](paper/supplement.pdf) ([LaTeX source](paper/supplement.tex))
 
 ## Overview
